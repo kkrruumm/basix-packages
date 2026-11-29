@@ -31,7 +31,7 @@ ln -sfn fd/1 /dev/stdout
 ln -sfn fd/2 /dev/stderr
 
 # the order these are in also matters
-for stage in devices fsck mount-fs hostname loopback sysctl random-seed swap; do
+for stage in devices fsck mount-fs stab hostname loopback sysctl random-seed swap; do
     /bin/sh /usr/lib/nitro/scripts/$stage up
 done
 

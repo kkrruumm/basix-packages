@@ -1,14 +1,65 @@
 #!/bin/sh
-# check the filesystems listed in fstab with / read only
+# check filesystems
+#
+# if the system uses fstab this runs fsck -A like normal, without one
+# only / is checked since stab doesnt do that, stab checks everything else
 . /usr/lib/nitro/rc.lib
+
+# prints the block device and type of /
+# /proc/mounts can have /dev/root which does not exist
+# so mountinfos major:minor is checked in sysfs instead,
+# falling back to the mount source for filesystems on an
+# anonymous device (for btrfs)
+root_dev() {
+    while read -r _ _ majmin _ mnt rest; do
+        [ "$mnt" = / ] || continue
+        rest=${rest#* - }
+        r_type=${rest%% *}
+        rest=${rest#* }
+        r_src=${rest%% *}
+        r_majmin=$majmin
+    done < /proc/self/mountinfo # the last / wins
+
+    [ "$r_majmin" ] || return 1
+    r_dev=
+    if [ -r "/sys/dev/block/$r_majmin/uevent" ]; then
+        while IFS='=' read -r k v; do
+            [ "$k" = DEVNAME ] && r_dev=/dev/$v
+        done < "/sys/dev/block/$r_majmin/uevent"
+    fi
+    [ "$r_dev" ] || r_dev=$r_src
+
+    [ -b "$r_dev" ] || return 1
+    printf '%s %s\n' "$r_dev" "$r_type"
+}
+
 case $1 in
 up)
-    log "remounting rootfs read-only..."
-    mount -o remount,ro / || sos
+    if [ -f /etc/fstab ]; then
+        log "remounting rootfs read-only..."
+        mount -o remount,ro / || sos
 
-    log "checking filesystems..."
-    fsck -ATat noopts=_netdev
-    rc=$?
+        log "checking filesystems..."
+        fsck -ATat noopts=_netdev
+        rc=$?
+    else
+        # skip tmpfs, nfs, zfs and whatnot
+        set -- $(root_dev)
+        [ $# -eq 2 ] || exit 0
+
+        command -v "fsck.$2" >/dev/null 2>&1 || {
+            log "no fsck.$2, not checking $1"
+            exit 0
+        }
+
+        log "remounting rootfs read-only..."
+        mount -o remount,ro / || sos
+
+        log "checking rootfs ($1)..."
+        # FSTAB_FILE prevents busybox fsck from complaining about no fstab
+        FSTAB_FILE=/proc/self/mounts fsck -Tp -t "$2" "$1"
+        rc=$?
+    fi
 
     # fsck doesn't use 0/nonzero
     case $rc in

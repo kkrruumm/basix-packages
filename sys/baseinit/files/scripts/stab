@@ -1,0 +1,20 @@
+#!/bin/sh
+# unlock and mount stuff in /etc/mnt.d, look at stab(1)'s README
+# this runs after mount-fs because / has to be rw for stab to create
+# mountpoints
+. /usr/lib/nitro/rc.lib
+case $1 in
+up)
+    [ -d /etc/mnt.d ] || exit 0
+
+    # dm-mod and dm-crypt are modules and nothing would autoload them before
+    # mdevd which would create a failure here, so:
+    if command -v cryptsetup >/dev/null 2>&1; then
+        modprobe -q dm_crypt 2>/dev/null || :
+    fi
+
+    log "mounting /etc/mnt.d entries..."
+    stab || sos
+    ;;
+esac
+exit 0

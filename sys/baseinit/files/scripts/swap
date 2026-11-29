@@ -2,12 +2,16 @@
 . /usr/lib/nitro/rc.lib
 case $1 in
 up)
+    [ -f /etc/fstab ] || exit 0
     log "enabling swap..."
     swapon -a || :
     ;;
 down)
+    [ -r /proc/swaps ] || exit 0
     log "disabling swap..."
-    swapoff -a || :
+    { read -r _; while read -r dev _; do
+        swapoff "$(printf '%b' "$dev")" || :
+    done; } < /proc/swaps
     ;;
 esac
 exit 0

@@ -1,14 +1,16 @@
 #!/bin/sh
-# rootfs read-write, then everything else in fstab
+# rootfs read-write, then everything else in fstab if there is one
 . /usr/lib/nitro/rc.lib
 case $1 in
 up)
     log "remounting rootfs read-write..."
     mount -o remount,rw / || sos
-    log "mounting local filesystems..."
-    # no_netdev because there is no network at this point in the boot and a
-    # network mount in fstab would block
-    mount -a -O no_netdev || sos
+    if [ -f /etc/fstab ]; then
+        log "mounting local filesystems..."
+        # no_netdev because there is no network at this point in the boot and a
+        # network mount in fstab would block
+        mount -a -O no_netdev || sos
+    fi
     ;;
 down)
     sync

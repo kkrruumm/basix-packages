@@ -1,6 +1,6 @@
 pkg_name=baselayout
 version=1
-revision=6
+revision=7
 build_style=custom
 short_desc="Base filesystem layout and /etc defaults"
 home_page=""
@@ -39,11 +39,12 @@ do_install() {
     done
 
     binstall "$FILESDIR/sysctl.d/10-basix.conf" 0644 /etc/sysctl.d
+    binstall "$FILESDIR/mnt.d/10-tmp" 0644 /etc/mnt.d
+    binstall "$FILESDIR/mnt.d/20-esp" 0644 /etc/mnt.d
 
     binstall services-6.4  0644 /etc services
     binstall protocols-6.4 0644 /etc protocols
 
-    # these two carry credentials and must not be world readable
-    binstall "$FILESDIR/crypttab" 0600 /etc
+    # this carries credentials and must not be world readable
     binstall "$FILESDIR/shadow"   0600 /etc
 }

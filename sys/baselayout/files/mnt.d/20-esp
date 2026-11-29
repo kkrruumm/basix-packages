@@ -1,0 +1,10 @@
+# EFI system partition configuration
+# find the UUID with blkid
+# PARTLABEL=/PARTUUID= work too but need util-linux
+dev=UUID=
+dir=/boot/efi
+type=vfat
+opts=noatime,nosuid,nodev,noexec,umask=0077,shortname=mixed,utf8,errors=remount-ro
+
+# needs fsck.fat from dosfstools, not installed by default
+#fsck=1

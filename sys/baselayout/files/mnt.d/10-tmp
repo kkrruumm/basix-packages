@@ -1,0 +1,4 @@
+dev=tmpfs
+dir=/tmp
+type=tmpfs
+opts=defaults,nosuid,nodev

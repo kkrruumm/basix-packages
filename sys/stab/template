@@ -1,0 +1,15 @@
+pkg_name=stab
+version=0.2
+revision=1
+build_style=custom
+short_desc="tiny POSIX shell crypttab/fstab replacement"
+home_page="https://github.com/kkrruumm/stab"
+license="BSD-3-Clause"
+dist_files="https://github.com/kkrruumm/stab/archive/refs/tags/${version}.tar.gz>stab-${version}.tar.gz"
+checksum="2b10b04d905cb3b92a78193377db5e57469cbe43cd83305fed9d12820827d309"
+
+do_build() { :; }
+
+do_install() {
+    bbin stab
+}

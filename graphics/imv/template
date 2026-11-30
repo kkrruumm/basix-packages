@@ -1,6 +1,6 @@
 pkg_name=imv
 version=5.0.1
-revision=2
+revision=3
 build_style=meson
 short_desc="Image viewer for tiling window manager users"
 home_page="https://sr.ht/~exec64/imv/"
@@ -14,6 +14,7 @@ use_flags="man png jpeg webp -qoi -x11"
 depends="cairo glib inih libgrapheme libxkbcommon mesa pango wayland
  $(use_if jpeg libjpeg-turbo)
  $(use_if png libpng)
+ $(use_if webp libwebp)
  $(use_if x11 "libX11 libxcb")"
 make_depends="asciidoc cairo glib inih libgrapheme libxkbcommon meson mesa pango
  pkgconf wayland wayland-protocols xorgproto

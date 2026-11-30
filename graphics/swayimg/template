@@ -1,0 +1,67 @@
+pkg_name=swayimg
+version=5.7
+revision=1
+build_style=meson
+short_desc="Lightweight image viewer for Wayland display servers"
+home_page="https://github.com/artemsen/swayimg"
+license="MIT"
+dist_files="https://github.com/artemsen/swayimg/archive/v${version}.tar.gz>swayimg-${version}.tar.gz"
+checksum="667afb162f0b8a1c3d59a1b42bccdc560e9d212db7c6e052a44fe2c8aaf4aaec"
+
+# exr, gif, heif, avif, jp2, jxl, krita, svg, tiff, sixel, raw and exif
+# have no package here so they're hard disabled
+# bmp, dicom, farbfeld, pnm, qoi, tga and xbm are built in and always on
+use_flags="man doc completions drm jpeg webp -video"
+
+depends="fontconfig freetype libpng libxkbcommon luajit wayland
+ $(use_if drm libdrm)
+ $(use_if jpeg libjpeg-turbo)
+ $(use_if video ffmpeg)
+ $(use_if webp libwebp)"
+make_depends="fontconfig freetype libpng libxkbcommon luajit meson pkgconf
+ wayland wayland-protocols
+ $(use_if drm libdrm)
+ $(use_if jpeg libjpeg-turbo)
+ $(use_if video ffmpeg)
+ $(use_if webp libwebp)"
+
+# the version is normally taken from git describe, which a tarball doesn't have
+configure_args="
+    -Dversion=${version}
+    -Db_ndebug=true
+    -Dliblua=luajit
+    -Dwayland=enabled
+    -Dcompositor=enabled
+    -Dpng=enabled
+    -Dexr=disabled
+    -Dgif=disabled
+    -Dheif=disabled
+    -Davif=disabled
+    -Djp2=disabled
+    -Djxl=disabled
+    -Dkrita=disabled
+    -Dsvg=disabled
+    -Dtiff=disabled
+    -Dsixel=disabled
+    -Draw=disabled
+    -Dexif=disabled
+    -Dtests=disabled
+    -Dbash=disabled
+    -Dzsh=disabled
+    -Ddesktop=true
+    -Dlicense=true
+    -Dluameta=true
+    $(use_if man -Dman=true -Dman=false)
+    $(use_if doc -Ddoc=true -Ddoc=false)
+    $(use_if drm -Ddrm=enabled -Ddrm=disabled)
+    $(use_if jpeg -Djpeg=enabled -Djpeg=disabled)
+    $(use_if video -Dvideo=enabled -Dvideo=disabled)
+    $(use_if webp -Dwebp=enabled -Dwebp=disabled)"
+
+post_install() {
+    if use completions; then
+        bcompletion extra/bash.completion bash
+        bcompletion extra/zsh.completion zsh
+    fi
+    :
+}

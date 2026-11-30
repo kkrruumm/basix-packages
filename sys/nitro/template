@@ -1,12 +1,12 @@
 pkg_name=nitro
-version=0.8.1
+version=0.9
 revision=1
 build_style=custom
 short_desc="Tiny but flexible init system and process supervisor"
 home_page="https://github.com/leahneukirchen/nitro"
 license="0BSD"
 dist_files="https://github.com/leahneukirchen/nitro/archive/refs/tags/v${version}.tar.gz>nitro-${version}.tar.gz"
-checksum="66d55f498814b6930464797f293ce5d20298b3f6909ae1973efe672f39ab9799"
+checksum="e54aa7a8435c2350d7d3298764686b204cd78373ab2bd31829f35214af7d8e80"
 wrk_src="nitro-$version"
 
 use_flags="static -completions"

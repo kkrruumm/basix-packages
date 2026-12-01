@@ -1,0 +1,26 @@
+pkg_name=multitime
+version=1.5
+revision=1
+build_style=gnu-configure
+short_desc="Time-like tool which runs a command multiple times and reports statistics"
+home_page="https://tratt.net/laurie/src/multitime/"
+license="MIT"
+dist_files="https://github.com/ltratt/multitime/archive/refs/tags/multitime-${version}.tar.gz>multitime-${version}.tar.gz"
+checksum="97c7bf1b089d1dfb7e9ef763479d463cc2668bf9b2d8805f2004686bb0f4152b"
+
+use_flags="man -static"
+
+make_depends="autoconf"
+
+pre_configure() {
+    autoconf; autoheader;
+
+    use static || return 0
+    LDFLAGS="$LDFLAGS -static"
+    export LDFLAGS
+}
+
+post_install() {
+    use man || brm /usr/share/man
+    blicense LICENSE
+}

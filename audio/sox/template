@@ -1,20 +1,22 @@
 pkg_name=sox
-version=14.4.2
+version=14.9.0.1
 revision=1
 build_style=gnu-configure
-short_desc="Sound eXchange, the Swiss Army knife of audio manipulation"
-home_page="https://sox.sourceforge.net/"
-license="GPL-2.0-or-later AND LGPL-2.1-or-later"
-dist_files="https://downloads.sourceforge.net/sourceforge/sox/sox-${version}.tar.bz2"
-checksum="592e9e1816d42ce82433c58308ad1423d9aaf6aaa33ce035e112e5e61afd6ca0"
+short_desc="Sound eXchange, the Swiss Army knife of audio manipulation (sox_ng fork)"
+home_page="https://codeberg.org/sox_ng/sox_ng"
+license="GPL-2.0-only"
+dist_files="https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-${version}/sox_ng-${version}.tar.gz"
+checksum="45f3ddc47a149d354c7b142322f0d0b51649b68debd0e7b1f088fe825ece1646"
+wrk_src="sox_ng-${version}"
 
 # lame, twolame, libid3tag, libsndfile, wavpack, libao, sndio, pulseaudio,
-# opencore-amr, and ladspa arent packaged yet so just hard disabled atm
+# opencore-amr, ladspa, fftw and speexdsp arent packaged yet so just hard disabled atm
 # gsm and lpc10 are bundled so always built
-use_flags="man alsa flac mad opus vorbis png -magic"
+use_flags="man alsa flac mad opus vorbis png -magic -ffmpeg"
 
 depends="
  $(use_if alsa alsa-lib)
+ $(use_if ffmpeg ffmpeg)
  $(use_if flac "flac libogg")
  $(use_if mad libmad)
  $(use_if magic file)
@@ -23,6 +25,7 @@ depends="
  $(use_if vorbis "libogg libvorbis")"
 make_depends="pkgconf
  $(use_if alsa alsa-lib)
+ $(use_if ffmpeg ffmpeg)
  $(use_if flac "flac libogg")
  $(use_if mad libmad)
  $(use_if magic file)
@@ -31,6 +34,7 @@ make_depends="pkgconf
  $(use_if vorbis "libogg libvorbis")"
 
 configure_args="
+    --enable-replace
     --disable-static
     --disable-openmp
     --without-libltdl
@@ -49,10 +53,13 @@ configure_args="
     --without-sunaudio
     --without-coreaudio
     --without-waveaudio
+    --without-fftw
+    --without-speexdsp
     --with-gsm=yes
     --with-lpc10=yes
     --with-distro=basix
     $(use_if alsa --with-alsa=yes --without-alsa)
+    $(use_if ffmpeg --with-ffmpeg=yes --without-ffmpeg)
     $(use_if flac --with-flac=yes --without-flac)
     $(use_if mad "--with-mad=yes --with-mp3=yes" "--without-mad --without-mp3")
     $(use_if magic --with-magic=yes --without-magic)
@@ -60,18 +67,8 @@ configure_args="
     $(use_if png --with-png=yes --without-png)
     $(use_if vorbis --with-oggvorbis=yes --without-oggvorbis)"
 
-pre_configure() {
-    bsed '/error FIX NEEDED HERE/d' src/formats.c
-
-    if grep -q 'FIX NEEDED HERE' src/formats.c; then
-        die "sox: formats.c still has the FIX NEEDED #error"
-    fi
-}
-
 post_install() {
     use man || brm /usr/share/man
 
     blicense COPYING
-    blicense LICENSE.GPL
-    blicense LICENSE.LGPL
 }

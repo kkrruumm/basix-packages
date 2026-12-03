@@ -1,12 +1,12 @@
 pkg_name=libvirt
-version=12.9.0
-revision=2
+version=12.10.0
+revision=1
 build_style=meson
 short_desc="Virtualization API for controlling virtualization engines"
 home_page="https://libvirt.org"
 license="LGPL-2.1-or-later"
 dist_files="https://libvirt.org/sources/libvirt-${version}.tar.xz"
-checksum="a446f85318063a239eab0ba189365f2620a91d6a5d838a3f08ac7a7d57f50c91"
+checksum="e5592ef2c660170a0b335c924fadd76293c725f4b96ba019ad4e6cb705a26fbe"
 
 patch_args="-p0"
 

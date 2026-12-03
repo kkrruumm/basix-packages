@@ -1,12 +1,12 @@
 pkg_name=libcap-ng
-version=0.9.6
+version=1.0
 revision=1
 build_style=gnu-configure
 short_desc="Library for making the POSIX capabilities API easier to use"
 home_page="https://github.com/stevegrubb/libcap-ng"
 license="LGPL-2.1-or-later, GPL-2.0-or-later"
 dist_files="https://github.com/stevegrubb/libcap-ng/archive/refs/tags/v${version}.tar.gz>libcap-ng-${version}.tar.gz"
-checksum="d9b93c3acffef93fbe804ea18806a1755e677425d5be90c970d62303b20356b2"
+checksum="1b4d79230b5d522536800a83f5901d787f0df489953098f435b2433e5e943397"
 
 use_flags="utils -static"
 

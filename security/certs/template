@@ -1,12 +1,12 @@
 pkg_name=certs
-version=2026-10-20
+version=2026-12-03
 revision=1
 build_style=custom
 short_desc="CA certificate bundle"
 home_page="https://curl.se/docs/caextract.html"
 license="MPL-2.0"
 dist_files="https://curl.se/ca/cacert-${version}.pem"
-checksum="a69b3f6d3cc3d43f77ffbe2fa69793a00d941aaef407f253bba332c8185f1cb3"
+checksum="1037e49fdc9e153d5cec4d36f1690f5db65fd7139e849eb7f16502808ccd6e42"
 
 do_build() { :; }
 

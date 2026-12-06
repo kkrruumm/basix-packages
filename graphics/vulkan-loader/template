@@ -1,12 +1,12 @@
 pkg_name=vulkan-loader
-version=1.4.369
+version=1.4.370
 revision=1
 build_style=cmake
 short_desc="Vulkan Installable Client Driver loader"
 home_page="https://github.com/KhronosGroup/Vulkan-Loader"
 license="Apache-2.0"
 dist_files="https://github.com/khronosgroup/vulkan-loader/archive/refs/tags/v${version}.tar.gz>vulkan-loader-${version}.tar.gz"
-checksum="a1353be93443b038e176902a6d9675ff75dc7f12d13c39ade2578624cebc28d1"
+checksum="a06802c144d81f29b558962cf541833156d4c0c1cb1bad3ea3f6bbdff55d1051"
 wrk_src="Vulkan-Loader-$version"
 depends="vulkan-headers wayland"
 make_depends="cmake python vulkan-headers wayland"

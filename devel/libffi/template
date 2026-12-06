@@ -1,12 +1,12 @@
 pkg_name=libffi
-version=3.8.2
+version=3.8.3
 revision=1
 build_style=gnu-configure
 short_desc="Portable foreign function interface library"
 home_page="https://sourceware.org/libffi/"
 license="MIT"
 dist_files="https://github.com/libffi/libffi/releases/download/v${version}/libffi-${version}.tar.gz"
-checksum="ad67025851efb2e0562337057d1f7160686fe724ec7cfe83b9bed51c041eb6d9"
+checksum="b14c16c6381beef06fd2dd6df16f8b69fa90f0fc2e6ef2d877e0b4b248e1d156"
 
 configure_args="
     --disable-exec-static-tramp

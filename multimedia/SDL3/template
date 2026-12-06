@@ -1,12 +1,12 @@
 pkg_name=SDL3
-version=3.4.20
+version=3.4.22
 revision=1
 build_style=cmake
 short_desc="Simple DirectMedia Layer (version 3)"
 home_page="https://www.libsdl.org"
 license="Zlib"
 dist_files="https://github.com/libsdl-org/SDL/releases/download/release-${version}/SDL3-${version}.tar.gz"
-checksum="4c8369ab4232f9ae0096d8ad80842b99494aa27d3f2a109e7e53426264941683"
+checksum="8a215aa24437ce54eca82b17611ddfff871a717952892c4dbb73a5199d8477eb"
 
 # kmsdrm: fullscreen on a vt with no compositor
 # libusb: lets hidapi talk to a few controllers that don't show up as hidraw

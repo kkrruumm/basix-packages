@@ -1,12 +1,12 @@
 pkg_name=hwdata
-version=0.413
+version=0.414
 revision=1
 build_style=gnu-configure
 short_desc="Hardware identification and configuration data"
 home_page="https://github.com/vcrhonek/hwdata"
 license="GPL-2.0-or-later"
 dist_files="https://github.com/vcrhonek/hwdata/archive/refs/tags/v${version}.tar.gz>hwdata-${version}.tar.gz"
-checksum="676419d1f84e098b58927ff8f59e8a6951d15b0ad554646130047da945241b7a"
+checksum="a63989770077f78e75ad2aa0e35ce4a8f6504a3c8f9d2885248e293c081b8d3b"
 wrk_src="hwdata-$version"
 configure_args="--datadir=/usr/share"
 

@@ -1,12 +1,12 @@
 pkg_name=wireplumber
-version=0.5.19
+version=0.5.20
 revision=1
 build_style=meson
 short_desc="Modular session and policy manager for PipeWire"
 home_page="https://pipewire.pages.freedesktop.org/wireplumber/"
 license="MIT"
 dist_files="https://gitlab.freedesktop.org/PipeWire/wireplumber/-/archive/${version}/wireplumber-${version}.tar.gz"
-checksum="97cb54e1635a177cb45312cbc7ae09246efae6862339ae421514bd3e343d83d4"
+checksum="379351e297f473e438f3e7fadd61f794ef1848e9b5b381a806d31e3737c93076"
 depends="glib lua pipewire"
 make_depends="glib lua meson pipewire pkgconf python"
 

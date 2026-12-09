@@ -1,12 +1,12 @@
 pkg_name=exiftool
-version=13.65
+version=13.67
 revision=1
 build_style=perl-module
 short_desc="Reader and rewriter of EXIF and other metadata in image and media files"
 home_page="https://exiftool.org/"
 license="Artistic-1.0-Perl OR GPL-1.0-or-later"
 dist_files="https://github.com/exiftool/exiftool/archive/refs/tags/${version}.tar.gz>exiftool-${version}.tar.gz"
-checksum="76497680e1522bc8113279d776ba4d7e027d735ad835153139bc308d5633655a"
+checksum="94eca94a087ab1b21af509a78dcb0ffaeb427ecbe627ee555abecb0938f0447a"
 depends="perl"
 make_depends="perl"
 

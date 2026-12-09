@@ -4,14 +4,14 @@
 # google/youtube code locally with your users perms, so questionable
 # regardless
 pkg_name=yt-dlp
-version=2026.10.26
+version=2026.12.06
 revision=1
 build_style=custom
 short_desc="Feature-rich command-line audio/video downloader"
 home_page="https://github.com/yt-dlp/yt-dlp"
 license="Unlicense"
 dist_files="https://github.com/yt-dlp/yt-dlp/releases/download/${version}/yt-dlp.tar.gz>yt-dlp-${version}.tar.gz"
-checksum="5eaa846b32aaf4eaea1578da20eb8a2b781b97a71dfc8c565fc4c0c178de07ce"
+checksum="d4a70e1b4db36c0518ac25b555cc9c959d5c38ec0c83a6837bf33175a3d392fa"
 
 no_strip=yes
 

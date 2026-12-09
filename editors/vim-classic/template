@@ -1,12 +1,12 @@
 pkg_name=vim-classic
-version=8.3.0
+version=8.3.1
 revision=1
 build_style=gnu-configure
 short_desc="A fork of Vim 8.x for long-term maintenance, maintained entirely by humans"
 home_page="https://vim-classic.org/"
 license="Vim"
 dist_files="https://git.sr.ht/~sircmpwn/vim-classic/archive/v${version}.tar.gz"
-checksum="2c3b9ef5563868a7897583936068e4cfee14ec8641de7a1fb23f7653a8bcecf0"
+checksum="44d2a211dd444c06690fa6510ff77edde20b0183376fbda1bbe4c24e232f783f"
 depends="ncurses"
 make_depends="ncurses"
 
@@ -24,3 +24,10 @@ configure_args="
     --disable-acl
     --disable-nls
     $(use_if python --enable-python3interp=dynamic --disable-python3interp)"
+
+# with 8.3.1 there's a broken FORTIFY check in configure
+# that strips -D_FORTIFY_SOURCE=N but leaves the -Wp and causes a failure
+pre_configure() {
+    export CFLAGS
+    CFLAGS=$(printf %s "$CFLAGS" | sed 's/-Wp,-D_FORTIFY_SOURCE=/-D_FORTIFY_SOURCE=/g')
+}

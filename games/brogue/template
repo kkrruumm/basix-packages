@@ -1,12 +1,12 @@
 pkg_name=brogue
-version=1.15.1
-revision=4
+version=1.16
+revision=1
 build_style=gnu-makefile
 short_desc="Roguelike dungeon crawl with a focus on clarity over complexity"
 home_page="https://github.com/tmewett/BrogueCE"
 license="AGPL-3.0-only"
 dist_files="https://github.com/tmewett/BrogueCE/archive/refs/tags/v${version}.tar.gz>brogue-${version}.tar.gz"
-checksum="478e37be4c8ecfb568acd7bba355b85a4d59d98d2afa49e342fb867c0966f9aa"
+checksum="6b229011d561178bc8df9c705b3f3130c8ea65f28b1303f554fb4fb61f0828e5"
 wrk_src="BrogueCE-${version}"
 
 use_flags="doc graphics"

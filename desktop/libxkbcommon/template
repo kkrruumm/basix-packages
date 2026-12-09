@@ -1,12 +1,12 @@
 pkg_name=libxkbcommon
-version=1.13.2
+version=1.13.3
 revision=1
 build_style=meson
 short_desc="Library to handle keyboard descriptions"
 home_page="https://xkbcommon.org"
 license="MIT"
 dist_files="https://github.com/xkbcommon/libxkbcommon/archive/xkbcommon-${version}.tar.gz>libxkbcommon-${version}.tar.gz"
-checksum="b6b869719334d160764d2fc3f1dd134dd903b3ea1b0605cd05e6e36917311a54"
+checksum="28c5fa1654a90630a346fa30722d9227acf47e52c760a5acda822a267c3c9503"
 wrk_src="libxkbcommon-xkbcommon-$version"
 depends="xkeyboard-config"
 make_depends="bison meson pkgconf python xkeyboard-config"

@@ -1,12 +1,12 @@
 pkg_name=libksba
-version=1.9.1
+version=1.9.2
 revision=1
 build_style=gnu-configure
 short_desc="X.509 and CMS parsing library for GnuPG"
 home_page="https://gnupg.org/software/libksba"
 license="LGPL-3.0-or-later"
 dist_files="https://gnupg.org/ftp/gcrypt/libksba/libksba-${version}.tar.bz2"
-checksum="05372e3530c9f50d19bbc4da9270ec775deb76069f1f6c7b5564aace052cf3ac"
+checksum="70a1d91a85a2290e192a113fa3f368abca9e027763817d1a04cd160d517810d1"
 depends="libgpg-error"
 make_depends="libgpg-error pkgconf"
 

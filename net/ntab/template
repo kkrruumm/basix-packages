@@ -1,0 +1,26 @@
+pkg_name=ntab
+version=0.1
+revision=1
+build_style=custom
+short_desc="a simple-enough POSIX shell network configuration utility"
+home_page="https://github.com/kkrruumm/ntab"
+license="BSD-3-Clause"
+dist_files="https://github.com/kkrruumm/ntab/archive/refs/tags/${version}.tar.gz"
+checksum="0bb8df981926d3afd1adb080540eb94db62952c163b37cc674ff1a2adb2f4102"
+
+use_flags="services"
+
+do_build() { :; }
+
+do_install() {
+    bmkdir -m 0600 /etc/net.d
+    bbin ntab
+}
+
+post_install() {
+    if use services; then
+        bcopy "$FILESDIR/sv/." /etc/sv
+        find "$DESTDIR/etc/sv" -type f \
+            \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+}

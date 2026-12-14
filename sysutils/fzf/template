@@ -1,12 +1,12 @@
 pkg_name=fzf
-version=0.75.0
+version=0.76.0
 revision=1
 build_style=go
 short_desc="Command-line fuzzy finder"
 home_page="https://github.com/junegunn/fzf"
 license="MIT"
 dist_files="https://github.com/junegunn/fzf/archive/refs/tags/v${version}.tar.gz>fzf-${version}.tar.gz"
-checksum="e355d091590d8ee5ab943dc9e5bda7a7ff818189ed4b12dd6b06fb508f80e4a8"
+checksum="84d01b3ff58487636931982aa6d7bdb984dbfa49782c09ca27f7cf405975980f"
 wrk_src="fzf-$version"
 
 # shell: keybinds and ** completion scripts for bash/zsh/fish

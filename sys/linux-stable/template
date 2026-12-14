@@ -3,14 +3,14 @@
 # use flags here only disable stuff so if you override this stuff
 # in your custom kernel config, it'll stick as long as these are left "enabled"
 pkg_name=linux-stable
-version=7.3.8
+version=7.3.9
 revision=1
 build_style=custom
 short_desc="The Linux kernel"
 home_page="https://kernel.org"
 license="GPL-2.0-only"
 dist_files="https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${version}.tar.xz"
-checksum="e6d9e91d6de2524b7598f6e74c0a56e416497a7a5cde1a3181898e04c3dae2a3"
+checksum="85ce889dafc78e76481aaf57c051739b085d7fc2a3c3782e6f8fd6c460f20493"
 wrk_src="linux-$version"
 
 # bison and flex build kconfig, libelf builds objtool, libressl signs modules

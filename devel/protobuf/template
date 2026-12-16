@@ -1,12 +1,12 @@
 pkg_name=protobuf
-version=36.2
+version=37.0
 revision=1
 build_style=cmake
 short_desc="Protocol buffers compiler and C++ library"
 home_page="https://protobuf.dev"
 license="BSD-3-Clause"
 dist_files="https://github.com/protocolbuffers/protobuf/releases/download/v${version}/protobuf-${version}.tar.gz"
-checksum="5494170cefcba0d5dc5569edd4884fa940731a396472249870f594d81c4db767"
+checksum="41046ddb4657eff4a1daeea73f31a049cebd3f69bb0525c7fa83f4d6f2a41a57"
 
 use_flags="zlib"
 

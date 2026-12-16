@@ -1,0 +1,22 @@
+pkg_name=figlet
+version=2.2.5
+revision=1
+build_style=gnu-makefile
+short_desc="Program for making large letters out of ordinary text"
+home_page="http://www.figlet.org/"
+license="BSD-3-Clause"
+dist_files="https://github.com/cmatsuoka/figlet/archive/refs/tags/${version}.tar.gz>figlet-${version}.tar.gz"
+checksum="270b4e01c3bfe61535618aed991616f048172c621afae996ad9ed8e1d872b117"
+
+use_flags="man"
+
+do_build() {
+    $make_cmd $make_jobs CC="$CC" LD="$CC" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" prefix=/usr
+}
+
+make_install_args="prefix=/usr MANDIR=/usr/share/man"
+
+post_install() {
+    use man || brm /usr/share/man
+    blicense LICENSE
+}

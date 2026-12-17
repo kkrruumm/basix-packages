@@ -1,0 +1,22 @@
+pkg_name=mldsa-native
+version=2.1.0
+revision=1
+build_style=custom
+short_desc="ML-DSA (FIPS 204) signature library, as source for single unit builds"
+home_page="https://github.com/pq-code-package/mldsa-native"
+license="Apache-2.0 OR ISC OR MIT"
+_commit=c9999d77599a9f0f0281ad745ad59a83f177b22c
+dist_files="https://github.com/pq-code-package/mldsa-native/archive/${_commit}.tar.gz>mldsa-native-${version}.tar.gz"
+checksum="fed8956d3bc8ff500fb5d29ef8b412fd31382e9b90dcc3db729dbced031ff012"
+wrk_src="mldsa-native-${_commit}"
+
+do_install() {
+    bcopy mldsa /usr/share/mldsa-native
+    find "$(__dest /usr/share/mldsa-native)" -type d -exec chmod 0755 {} + \
+        -o -type f -exec chmod 0644 {} +
+
+    printf 'mldsa-native v%s\ncommit %s\n' "$version" "$_commit" > IMPORT
+    bdata IMPORT
+
+    blicense LICENSE
+}

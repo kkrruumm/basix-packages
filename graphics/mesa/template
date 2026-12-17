@@ -1,6 +1,6 @@
 pkg_name=mesa
 version=26.3.2
-revision=2
+revision=3
 build_style=meson
 short_desc="Open source implementation of the OpenGL and Vulkan specifications"
 home_page="https://www.mesa3d.org"
@@ -14,9 +14,14 @@ depends="expat libdisplay-info libdrm libelf libudev-zero llvm wayland zlib zstd
 make_depends="bison clang cmake expat flex glslang libclc libdisplay-info libdrm libelf
  libudev-zero llvm meson pkgconf python python-mako python-packaging python-yaml
  spirv-llvm-translator spirv-tools wayland wayland-protocols zlib zstd
- $(use_if nouveau "bindgen cbindgen rust")
+ $(use_if nouveau "bindgen cbindgen rust vulkan-loader")
  $(use_if x11 "libX11 libXdamage libXext libXfixes libXxf86vm libxcb libxshmfence
  xorgproto")"
+
+# gotta love rustslop, easiest way to do this
+if use nouveau; then
+    allow_network=yes
+fi
 
 configure_args="
     $(use_if x11 -Dplatforms=x11,wayland -Dplatforms=wayland)
@@ -56,8 +61,9 @@ pre_configure() {
         _vulkan="$_vulkan,intel"
     fi
     if use nouveau; then
-        _gallium="$_gallium,nouveau"
+        _gallium="$_gallium,nouveau,zink"
         _vulkan="$_vulkan,nouveau"
+        configure_args="$configure_args --wrap-mode=default"
     fi
 
     configure_args="$configure_args

@@ -6,7 +6,7 @@
 # into at build time
 pkg_name=rust
 version=1.99.1
-revision=1
+revision=2
 build_style=custom
 short_desc="Rust programming language compiler and cargo"
 home_page="https://www.rust-lang.org"
@@ -102,6 +102,19 @@ EOF
                  print "        .define(\"CURL_CA_BUNDLE\", \"\\\"/etc/ssl/cert.pem\\\"\")"
                  print "        .define(\"CURL_CA_PATH\", \"\\\"/etc/ssl/certs\\\"\")"
              }' "$_c/build.rs" > _cs && mv -f _cs "$_c/build.rs"
+        bsed 's/\("files":{\)[^}]*/\1/' "$_c/.cargo-checksum.json"
+    done
+
+    # this is lifted out of openbsd, cargo vendors an openssl-sys that wont
+    # use libressl versions newer than what it's familiar with
+    # this is kinda ridiculous but just treat any unknown libressl version
+    # as the newest
+    for _c in vendor/openssl-sys-*/; do
+        [ -d "$_c" ] || continue
+        sed -i -e "/ => ('.', '.'),/h" \
+            -e "/ => ('.', '.', '.'),/h" \
+            -e "/_ => version_error(),/{g; s/(.*) =>/_ =>/; }" \
+            "$_c/build/main.rs"
         bsed 's/\("files":{\)[^}]*/\1/' "$_c/.cargo-checksum.json"
     done
 

@@ -1,0 +1,7 @@
+--- a/wpa_supplicant/Makefile
++++ b/wpa_supplicant/Makefile
+@@ -1793,3 +1793,3 @@
+ OBJS_c += ../src/utils/edit_readline.o
+-LIBS_c += -lreadline -lncurses
++LIBS_c += -lreadline -lncursesw -ltinfow
+ else

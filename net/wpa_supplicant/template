@@ -1,0 +1,59 @@
+pkg_name=wpa_supplicant
+version=2.12.2
+revision=1
+build_style=gnu-makefile
+short_desc="WPA/WPA2/WPA3 and IEEE 802.1X supplicant"
+home_page="https://w1.fi/wpa_supplicant/"
+license="BSD-3-Clause"
+dist_files="https://w1.fi/releases/wpa_supplicant-${version}.tar.gz"
+checksum="a4c5b8d9706c6e73593019bda47b734d342a6e3dea312a8beabf83a4f2fce7ea"
+use_flags="readline man services -dbus"
+build_wrk_src="wpa_supplicant"
+depends="libnl libressl $(usev dbus) $(usev readline)"
+make_depends="libnl libressl linux-headers pkgconf $(usev dbus) $(usev readline "ncurses readline")"
+
+make_build_args="V=1 BINDIR=/usr/bin"
+make_install_args="BINDIR=/usr/bin"
+
+# files/config is from void but without WEP and smartcard because libressl
+# the optional shit is appended here
+pre_build() {
+    cp -f "$FILESDIR/config" .config
+
+    if use dbus; then
+        printf '%s\n' CONFIG_CTRL_IFACE_DBUS_NEW=y CONFIG_CTRL_IFACE_DBUS_INTRO=y >> .config
+        # shut up dbus activated instance
+        bsed 's, -u, -uq,' dbus/fi.w1.wpa_supplicant1.service.in
+    fi
+
+    use readline && printf '%s\n' CONFIG_READLINE=y >> .config
+
+    return 0
+}
+
+post_install() {
+    # this contains psks, only root should be able to read it
+    binstall "$FILESDIR/wpa_supplicant.conf" 0600 /etc/wpa_supplicant
+
+    if use dbus; then
+        binstall dbus/dbus-wpa_supplicant.conf 0644 /usr/share/dbus-1/system.d wpa_supplicant.conf
+        binstall dbus/fi.w1.wpa_supplicant1.service 0644 /usr/share/dbus-1/system-services
+    fi
+
+    if use man; then
+        for _m in doc/docbook/*.[58]; do
+            case ${_m##*/} in
+                wpa_gui.8|wpa_priv.8|eapol_test.8) continue ;;
+            esac
+            bman "$_m"
+        done
+    fi
+
+    if use services; then
+        bcopy "$FILESDIR/sv/." /etc/sv
+        find "$DESTDIR/etc/sv" -type f \
+            \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+
+    blicense ../COPYING
+}

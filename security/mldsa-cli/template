@@ -1,0 +1,15 @@
+pkg_name=mldsa-cli
+version=0.1
+revision=1
+build_style=gnu-makefile
+short_desc="Command line ML-DSA-87 (FIPS 204) key generation, signing, and verification"
+home_page="https://github.com/kkrruumm/mldsa-cli"
+license="BSD-3-Clause"
+dist_files="https://github.com/kkrruumm/mldsa-cli/archive/refs/tags/${version}.tar.gz>mldsa-cli-${version}.tar.gz"
+checksum="b21fb69a9a10bb82055de1fd17d94b8d01d5fef21f8ae23263e6538abb8245a5"
+
+make_depends="mldsa-native"
+
+_mldsa_native="MLDSA_NATIVE=/usr/share/mldsa-native/mldsa"
+make_build_args="$_mldsa_native"
+make_install_args="$_mldsa_native"

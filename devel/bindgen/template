@@ -1,0 +1,25 @@
+pkg_name=bindgen
+version=0.73.2
+revision=1
+build_style=cargo
+short_desc="Generate Rust FFI bindings to C and C++ libraries"
+home_page="https://rust-lang.github.io/rust-bindgen/"
+license="BSD-3-Clause"
+dist_files="https://github.com/rust-lang/rust-bindgen/archive/v${version}.tar.gz>bindgen-${version}.tar.gz"
+checksum="bf9ccc8be58c9fefbb936346dee506b4cc8e4f7775b93622c076952b02dfeef9"
+wrk_src="rust-bindgen-${version}"
+depends="clang llvm"
+make_depends="clang llvm rust"
+
+allow_network=yes
+
+make_build_args="-p bindgen-cli"
+cargo_install_path=bindgen-cli
+
+pre_build() {
+    export CARGO_HOME="$PWD/.cargo"
+}
+
+post_install() {
+    blicense LICENSE
+}

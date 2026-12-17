@@ -1,6 +1,6 @@
 pkg_name=wlroots
 version=0.20.3
-revision=1
+revision=2
 build_style=meson
 short_desc="Modular Wayland compositor library"
 home_page="https://gitlab.freedesktop.org/wlroots/wlroots"

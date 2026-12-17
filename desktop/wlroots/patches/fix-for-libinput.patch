@@ -1,0 +1,11 @@
+--- a/backend/libinput/switch.c
++++ b/backend/libinput/switch.c
+@@ -32,6 +32,8 @@
+ 	case LIBINPUT_SWITCH_TABLET_MODE:
+ 		*out = WLR_SWITCH_TYPE_TABLET_MODE;
+ 		return true;
++	case LIBINPUT_SWITCH_CAMERA_LENS_COVER:
++		return false;
+ #if HAVE_LIBINPUT_SWITCH_KEYPAD_SLIDE
+ 	case LIBINPUT_SWITCH_KEYPAD_SLIDE:
+ 		*out = WLR_SWITCH_TYPE_KEYPAD_SLIDE;

@@ -1,0 +1,66 @@
+pkg_name=sfwbar
+version=1.0_beta17
+revision=1
+build_style=meson
+short_desc="Flexible taskbar and panel for wayland compositors"
+home_page="https://github.com/LBCrion/sfwbar"
+license="GPL-3.0-only"
+dist_files="https://github.com/LBCrion/sfwbar/archive/refs/tags/v${version}.tar.gz>sfwbar-${version}.tar.gz"
+checksum="bacfe317886efe57ced4a35692fbc7b11edda61a5d5abb1f8b7a68c48ddd10b0"
+
+# runtime modules need dbus so that's enabled by default
+# we really just cant get rid of it huh
+#   network: interface/ip/traffic info
+#   bluez/iwd/nm: bluetooth and wifi and shit over dbus
+#   dbus: generic dbus querying thing
+#   ncenter: notification daemon and ui
+#   mpd: mudic player daemon client
+#   idle/idleinhibit: caffeine via ext-idle-notify and idle-inhibit
+#   appmenu: hmm
+#   pipewire, alsa: volume
+#   xkb: keyboard layout names with xkbregistry
+#   pulse: volume control with libpulse, not functional on basix right now
+#   nls: translations
+use_flags="network dbus ncenter idle idleinhibit appmenu
+ pipewire xkb man -alsa -iwd -bluez -nm -mpd -pulse -nls"
+
+depends="glib gtk3 gtk-layer-shell json-c wayland
+ $(use_if pipewire pipewire)
+ $(use_if alsa alsa-lib)
+ $(use_if xkb libxkbcommon)
+ $(use_if pulse pulseaudio)"
+make_depends="gettext-tiny glib gtk3 gtk-layer-shell json-c meson pkgconf
+ wayland wayland-protocols
+ $(use_if pipewire pipewire)
+ $(use_if alsa alsa-lib)
+ $(use_if xkb libxkbcommon)
+ $(use_if pulse pulseaudio)"
+use_depends="$(use_if xkb libxkbcommon:xkbregistry)"
+
+# upstream treats 'auto' as on for runtime modules so every option
+# is explicit here, build-docs needs rst2man so just using the prebuilt
+# manpages instead
+configure_args="
+    -Dbuild-docs=disabled
+    -Dbsdctl=disabled
+    $(use_if network -Dnetwork=enabled -Dnetwork=disabled)
+    $(use_if bluez -Dbluez=enabled -Dbluez=disabled)
+    $(use_if iwd -Diwd=enabled -Diwd=disabled)
+    $(use_if nm -Dnm=enabled -Dnm=disabled)
+    $(use_if dbus -Ddbus=enabled -Ddbus=disabled)
+    $(use_if ncenter -Dncenter=enabled -Dncenter=disabled)
+    $(use_if mpd -Dmpd=enabled -Dmpd=disabled)
+    $(use_if idle -Didle=enabled -Didle=disabled)
+    $(use_if idleinhibit -Didleinhibit=enabled -Didleinhibit=disabled)
+    $(use_if appmenu -Dappmenu=enabled -Dappmenu=disabled)
+    $(use_if pipewire -Dpipewire=enabled -Dpipewire=disabled)
+    $(use_if alsa -Dalsa=enabled -Dalsa=disabled)
+    $(use_if xkb -Dxkb=enabled -Dxkb=disabled)
+    $(use_if pulse -Dpulse=enabled -Dpulse=disabled)"
+
+post_install() {
+    use nls || brm /usr/share/locale
+    use man || brm /usr/share/man
+
+    blicense LICENSE
+}

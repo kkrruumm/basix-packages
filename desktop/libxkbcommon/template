@@ -11,12 +11,18 @@ wrk_src="libxkbcommon-xkbcommon-$version"
 depends="xkeyboard-config"
 make_depends="bison meson pkgconf python xkeyboard-config"
 
+# xkbregistry: layout/variant listing library (libxkbregistry), parses
+#   evdev.xml from xkeyboard-config so it needs libxml2
 use_flags="tools -xkbregistry"
+
+depends="xkeyboard-config
+ $(use_if xkbregistry libxml2)"
+make_depends="bison meson pkgconf python xkeyboard-config
+ $(use_if xkbregistry libxml2)"
 
 configure_args="
     -Denable-x11=false
     -Denable-docs=false
     -Denable-wayland=false
-    -Denable-xkbregistry=true
     $(use_if xkbregistry -Denable-xkbregistry=true -Denable-xkbregistry=false)
     $(use_if tools -Denable-tools=true -Denable-tools=false)"

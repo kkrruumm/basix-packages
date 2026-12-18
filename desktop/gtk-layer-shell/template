@@ -1,0 +1,26 @@
+pkg_name=gtk-layer-shell
+version=0.10.1
+revision=1
+build_style=meson
+short_desc="Library to create panels and other desktop components for Wayland using GTK3"
+home_page="https://github.com/wmww/gtk-layer-shell"
+license="LGPL-3.0-or-later"
+dist_files="https://github.com/wmww/gtk-layer-shell/archive/refs/tags/v${version}.tar.gz>gtk-layer-shell-${version}.tar.gz"
+checksum="aaf3215a94001a1973ef4db0336fa30de04d369df168a94a2f92e05e1cff80aa"
+
+depends="glib gtk3 wayland"
+make_depends="glib gtk3 meson pkgconf wayland wayland-protocols"
+
+# introspection/vapi: no gobject-introspection or vala packaged
+configure_args="
+    -Dexamples=false
+    -Ddocs=false
+    -Dtests=false
+    -Dintrospection=false
+    -Dvapi=false"
+
+post_install() {
+    blicense LICENSE_LGPL.txt
+    blicense LICENSE_GPL.txt
+    blicense LICENSE_MIT.txt
+}

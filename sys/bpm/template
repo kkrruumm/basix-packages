@@ -1,14 +1,14 @@
 pkg_name=bpm
-version=0.11
+version=0.12
 revision=1
 build_style=custom
 short_desc="basix package manager"
 home_page="https://github.com/kkrruumm/bpm"
 license="BSD-3-Clause"
 dist_files="https://github.com/kkrruumm/bpm/archive/refs/tags/${version}.tar.gz"
-checksum="95eea2c915de0ebba4024583d8835cb013c28c1492f85c8f330460888f7082ad"
+checksum="7a0977bfad122d4085688f663c2363b3e4b1f1ba9fd0b90f6da530780a1562c3"
 
-depends="b3sum curl git"
+depends="b3sum curl git libressl mldsa-cli"
 
 do_build() { :; }
 
@@ -42,6 +42,7 @@ do_install() {
     fi
 
     bmkdir /var/db/bpm/repos /var/cache/bpm
+    bmkdir /etc/bpm/keys
 
     # this is here incase i forget to bump PROGVER upstream
     bsed "s/^BPM_PROGVER=.*/BPM_PROGVER=$version/" "$DESTDIR/usr/bin/bpm"

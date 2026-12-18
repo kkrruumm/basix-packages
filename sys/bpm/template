@@ -6,7 +6,7 @@ short_desc="basix package manager"
 home_page="https://github.com/kkrruumm/bpm"
 license="BSD-3-Clause"
 dist_files="https://github.com/kkrruumm/bpm/archive/refs/tags/${version}.tar.gz"
-checksum="7a0977bfad122d4085688f663c2363b3e4b1f1ba9fd0b90f6da530780a1562c3"
+checksum="15c191401ed30b99b9a9720e37628371daa082c6a0d3f51be7dd886860fd5c58"
 
 depends="b3sum curl git libressl mldsa-cli"
 

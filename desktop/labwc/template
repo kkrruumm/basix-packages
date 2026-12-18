@@ -1,0 +1,30 @@
+pkg_name=labwc
+version=0.20.3
+revision=1
+build_style=meson
+short_desc="Window-stacking Wayland compositor"
+home_page="https://labwc.github.io"
+license="GPL-2.0-only"
+dist_files="https://github.com/labwc/labwc/archive/refs/tags/${version}.tar.gz>labwc-${version}.tar.gz"
+checksum="8bc99dec4a623974f38e946b45c0d0233302c393d7d22a1939050fb985f50e7a"
+wrk_src="labwc-$version"
+
+use_flags="icon labnag man -nls"
+
+depends="cairo glib libdrm libinput libpng libxkbcommon libxml2 pango pixman
+ wayland wlroots
+ $(use_if icon libsfdo)"
+make_depends="cairo glib libdrm libinput libpng libxkbcommon libxml2 meson pango
+ pixman pkgconf wayland wayland-protocols wlroots xorgproto
+ $(use_if icon libsfdo)
+ $(use_if man scdoc)
+ $(use_if nls gettext-tiny)"
+
+configure_args="
+    -Dsvg=disabled
+    -Dsystemd-session=disabled
+    -Dtest=disabled
+    $(use_if icon -Dicon=enabled -Dicon=disabled)
+    $(use_if labnag -Dlabnag=enabled -Dlabnag=disabled)
+    $(use_if man -Dman-pages=enabled -Dman-pages=disabled)
+    $(use_if nls -Dnls=enabled -Dnls=disabled)"

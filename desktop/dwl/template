@@ -1,0 +1,41 @@
+# drop a config.h into files/ and it'll be used instead of config.def.h,
+# if you want to add patches from dwl-patches or something, put them in patches/
+# and bpm will handle it automatically
+pkg_name=dwl
+version=0.9
+revision=1
+build_style=gnu-makefile
+short_desc="Compact, hackable Wayland compositor based on wlroots, dwm for Wayland"
+home_page="https://codeberg.org/dwl/dwl"
+license="GPL-3.0-only AND MIT AND CC0-1.0"
+dist_files="https://codeberg.org/dwl/dwl/archive/v${version}.tar.gz>dwl-${version}.tar.gz"
+checksum="a8d890048ca82ff5658c7ad095d48410f8a9240237b750a8275b7871bed37674"
+
+use_flags="man -xwayland"
+use_depends="$(use_if xwayland wlroots:xwayland)"
+
+depends="libinput libxkbcommon wayland wlroots
+ $(use_if xwayland "libxcb xcb-util-wm xwayland")"
+make_depends="libinput libxkbcommon pkgconf wayland wayland-protocols wlroots
+ xorgproto
+ $(use_if xwayland "libxcb xcb-util-wm")"
+
+make_build_args="VERSION=$version"
+make_install_args="$make_build_args"
+
+pre_build() {
+    [ -f "$FILESDIR/config.h" ] && cp -f "$FILESDIR/config.h" config.h
+
+    if use xwayland; then
+        bsed 's|^#XWAYLAND = -DXWAYLAND|XWAYLAND = -DXWAYLAND|' config.mk
+        bsed 's|^#XLIBS = xcb xcb-icccm|XLIBS = xcb xcb-icccm|' config.mk
+    fi
+}
+
+post_install() {
+    use man || brm /usr/share/man
+
+    for _l in LICENSE LICENSE.dwm LICENSE.sway LICENSE.tinywl; do
+        blicense "$_l"
+    done
+}

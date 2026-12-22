@@ -1,0 +1,17 @@
+#!/bin/sh
+# args: <pkg_name> <root>
+# loaders.cache is built from every gdk-pixbuf loader
+# so packages cant ship it without a collision, this just rebuilds it unconditionally
+_r=${2%/}
+_dir=/usr/lib/gdk-pixbuf-2.0/2.10.0
+_cache=$_r$_dir/loaders.cache
+
+[ -d "$_r$_dir/loaders" ] && [ -x /usr/bin/gdk-pixbuf-query-loaders ] || exit 0
+
+# the cache is made up of absolute paths so $_r has to come back out of them
+if GDK_PIXBUF_MODULEDIR=$_r$_dir/loaders /usr/bin/gdk-pixbuf-query-loaders > "$_cache.new" 2>/dev/null; then
+    sed "s|\"$_r$_dir/|\"$_dir/|" "$_cache.new" > "$_cache" || :
+fi
+rm -f "$_cache.new"
+
+exit 0

@@ -1,12 +1,12 @@
 pkg_name=git
-version=2.56.1
-revision=2
+version=2.98.0
+revision=1
 build_style=gnu-configure
 short_desc="Distributed version control system"
 home_page="https://git-scm.com"
 license="GPL-2.0-only"
 dist_files="https://mirrors.edge.kernel.org/pub/software/scm/git/git-${version}.tar.xz https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-${version}.tar.xz"
-checksum="5e2bf88828f5eecf963b2df85fc5d7959025154879c1ace4787f4db3c4884125 0691a6cdd1fd9ece033309170ac5cea302a0876b7b2759ddfdac2e1c9befdcba"
+checksum="04810b1041bcf33a2ca26ff93112b3e8b0b1d8257ea0f63c7cde669b30e1d41c a6d4e0fa8af9d4ec7ea17ac3a603cd692cbbf81a2651ad6527b19dfdd372dd62"
 depends="curl zlib"
 make_depends="curl zlib"
 

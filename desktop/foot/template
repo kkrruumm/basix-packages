@@ -1,12 +1,12 @@
 pkg_name=foot
-version=1.28.0
+version=1.29.0
 revision=1
 build_style=meson
 short_desc="Fast, lightweight and minimalistic Wayland terminal emulator"
 home_page="https://codeberg.org/dnkl/foot"
 license="MIT"
 dist_files="https://codeberg.org/dnkl/foot/archive/${version}.tar.gz>foot-${version}.tar.gz"
-checksum="b1f7d0d4ad320e7404696abdb8c8ac6ab8b84b05282ee4d997057c9be6533f2c"
+checksum="d4ca8ee355b38aed59491ae10282fd3a83556e3ff2d9fff2a95f88e7d8709eba"
 wrk_src="foot"
 depends="fcft fontconfig freetype libutf8proc libxkbcommon pixman wayland"
 make_depends="fcft fontconfig freetype libutf8proc libxkbcommon meson ncurses pixman

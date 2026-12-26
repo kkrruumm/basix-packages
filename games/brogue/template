@@ -1,6 +1,6 @@
 pkg_name=brogue
 version=1.16
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Roguelike dungeon crawl with a focus on clarity over complexity"
 home_page="https://github.com/tmewett/BrogueCE"
@@ -9,7 +9,7 @@ dist_files="https://github.com/tmewett/BrogueCE/archive/refs/tags/v${version}.ta
 checksum="6b229011d561178bc8df9c705b3f3130c8ea65f28b1303f554fb4fb61f0828e5"
 wrk_src="BrogueCE-${version}"
 
-use_flags="doc graphics"
+use_flags="doc graphics landlock"
 
 depends="ncurses $(use_if graphics "SDL2 SDL2_image")"
 make_depends="ncurses pkgconf $(use_if graphics "SDL2 SDL2_image")"
@@ -29,7 +29,7 @@ pre_build() {
 }
 
 do_install() {
-    blibexec bin/brogue
+    blibexec bin/brogue brogue-bin
 
     # game save data is written to PWD so
     # /usr/bin/brogue is a wrapper to kinda fix this 
@@ -44,6 +44,10 @@ do_install() {
     if use doc; then
         bdoc README.md
         bdoc CHANGELOG.md
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/brogue-bin" 0644 /etc/landlock.d
     fi
 
     blicense LICENSE.txt

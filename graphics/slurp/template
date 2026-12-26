@@ -1,6 +1,6 @@
 pkg_name=slurp
 version=1.5.0
-revision=1
+revision=2
 build_style=meson
 short_desc="Select a region in a Wayland compositor"
 home_page="https://github.com/emersion/slurp"
@@ -9,7 +9,7 @@ dist_files="https://github.com/emersion/slurp/archive/refs/tags/v${version}.tar.
 checksum="39d4a6e641d8297d1eb54b1d730e628cdd3c314d08e0d6ab943eea2fe015a48d"
 wrk_src="slurp-${version}"
 
-use_flags="man"
+use_flags="man landlock"
 
 depends="cairo libxkbcommon wayland"
 make_depends="cairo libxkbcommon meson pkgconf wayland wayland-protocols
@@ -20,5 +20,9 @@ configure_args="
     $(use_if man -Dman-pages=enabled -Dman-pages=disabled)"
 
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/slurp" 0644 /etc/landlock.d
+    fi
+
     blicense LICENSE
 }

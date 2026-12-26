@@ -1,6 +1,6 @@
 pkg_name=wl-clipboard
 version=2.3.0
-revision=1
+revision=2
 build_style=meson
 short_desc="Command-line copy and paste for Wayland"
 home_page="https://github.com/bugaevc/wl-clipboard"
@@ -12,12 +12,18 @@ wrk_src="wl-clipboard-${version}"
 depends="wayland"
 make_depends="meson pkgconf wayland wayland-protocols"
 
+use_flags="landlock"
+
 configure_args="
     -Dzshcompletiondir=no
     -Dfishcompletiondir=no"
 
 post_install() {
     brm /usr/share/bash-completion
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/wl-copy" 0644 /etc/landlock.d
+    fi
 
     blicense COPYING
 }

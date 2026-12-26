@@ -1,0 +1,15 @@
+# wiremix
+
+ro ~/.config/wiremix
+
+# the pipewire socket
+ro /etc/pipewire
+ro ~/.config/pipewire
+rw /run/user
+unix /run/user
+
+rw /dev/shm
+rw /dev/null
+rw /dev/tty
+nonet
+scoped

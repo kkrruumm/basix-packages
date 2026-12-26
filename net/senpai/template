@@ -1,6 +1,6 @@
 pkg_name=senpai
 version=0.5.0
-revision=1
+revision=2
 build_style=go
 short_desc="IRC client that works best with bouncers"
 home_page="https://git.sr.ht/~delthas/senpai"
@@ -12,7 +12,7 @@ wrk_src="senpai-v$version"
 
 allow_network=yes
 
-use_flags="man"
+use_flags="man landlock"
 
 go_package="./cmd/senpai"
 go_ldflags="-s -w"
@@ -25,6 +25,10 @@ post_install() {
         scdoc < doc/senpai.5.scd > senpai.5
         bman senpai.1
         bman senpai.5
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/senpai" 0644 /etc/landlock.d
     fi
 
     blicense LICENSE

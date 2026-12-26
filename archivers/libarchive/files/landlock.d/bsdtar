@@ -1,0 +1,21 @@
+# bsdtar
+# paths have to be an argument of their own, so "-C /somewhere" and not "-C/somewhere"
+
+# files given via argv, new ones only in pwd or beneath it
+# keep in mind that starting this from ~ means it can write to all of ~
+argv rw
+rw .
+
+# typical places for backups, a new archive anywhere else needs to go through the shell
+# like "bsdtar czf - stuff > /somewhere/stuff.tar.gz"
+rw /mnt
+rw /media
+
+# owners of files are stored via name
+ro /etc/passwd
+ro /etc/group
+
+rw /tmp
+rw /dev/null
+nonet
+scoped

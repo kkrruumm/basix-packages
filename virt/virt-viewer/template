@@ -1,6 +1,6 @@
 pkg_name=virt-viewer
 version=11.0
-revision=3
+revision=4
 build_style=meson
 short_desc="Graphical console client for virtual machines"
 home_page="https://virt-manager.org"
@@ -9,7 +9,7 @@ dist_files="https://gitlab.com/virt-viewer/virt-viewer/-/archive/v${version}/vir
 checksum="3e7b6f409e5034772175582e98a5d765b4a1ac66a991ea04fbe3aac624087bb1"
 wrk_src="virt-viewer-v${version}"
 
-use_flags="libvirt spice -vnc -ovirt -vte"
+use_flags="libvirt spice landlock -vnc -ovirt -vte"
 
 depends="glib gtk3 libxml2
  $(use_if libvirt "libvirt libvirt-glib")
@@ -29,5 +29,10 @@ configure_args="
     $(use_if vte -Dvte=enabled -Dvte=disabled)"
 
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/virt-viewer" 0644 /etc/landlock.d
+        bln virt-viewer /etc/landlock.d/remote-viewer
+    fi
+
     blicense COPYING
 }

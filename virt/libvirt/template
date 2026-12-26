@@ -1,6 +1,6 @@
 pkg_name=libvirt
 version=12.10.0
-revision=1
+revision=2
 build_style=meson
 short_desc="Virtualization API for controlling virtualization engines"
 home_page="https://libvirt.org"
@@ -13,7 +13,7 @@ patch_args="-p0"
 # readline isnt packaged atm so virsh has no line editing
 # no libattr so the xattr sec labeling is off
 # docs are manpages, they need python-docutils and xsltproc
-use_flags="qemu network storage udev man -doc -lvm -nls -sasl -numa"
+use_flags="qemu network storage udev man landlock -doc -lvm -nls -sasl -numa"
 
 depends="dmidecode glib gnutls json-c libcap-ng libnl libpciaccess libtirpc
  libxml2 libxslt lvm2
@@ -169,4 +169,8 @@ post_install() {
     bcopy "$FILESDIR/sv/." /etc/sv
     find "$DESTDIR/etc/sv" -type f \
         \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/virtlogd" 0644 /etc/landlock.d
+    fi
 }

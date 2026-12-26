@@ -1,0 +1,10 @@
+# b3sum
+
+argv ro
+
+# files that are in a list of checksums (-c), works for anything in pwd or beneath it
+ro .
+
+rw /dev/null
+nonet
+scoped

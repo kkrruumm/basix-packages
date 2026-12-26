@@ -1,6 +1,6 @@
 pkg_name=binutils
 version=2.47
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="GNU binary utilities"
 home_page="https://www.gnu.org/software/binutils/"
@@ -10,7 +10,7 @@ checksum="05a142fb2225e617a3fa30224d5d275682e5cf03a62a15af804c03214cc3a5cf"
 depends="zlib"
 make_depends="flex zlib"
 
-use_flags="-nls gold lto"
+use_flags="landlock -nls gold lto"
 
 configure_args="
     --with-lib-path=/usr/lib:/usr/local/lib
@@ -45,4 +45,12 @@ pre_configure() {
 
 pre_build() { $make_cmd configure-host; }
 
-post_install() { bln ld.bfd /usr/bin/ld; }
+post_install() {
+    bln ld.bfd /usr/bin/ld
+
+    if use landlock; then
+        for p in readelf objdump nm strings; do
+            binstall "$FILESDIR/landlock.d/$p" 0644 /etc/landlock.d
+        done
+    fi
+}

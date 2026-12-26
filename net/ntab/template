@@ -1,6 +1,6 @@
 pkg_name=ntab
 version=0.1
-revision=1
+revision=2
 build_style=custom
 short_desc="a simple-enough POSIX shell network configuration utility"
 home_page="https://github.com/kkrruumm/ntab"

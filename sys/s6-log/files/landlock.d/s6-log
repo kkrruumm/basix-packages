@@ -1,0 +1,13 @@
+# s6-log
+# sandboxing this is basically free so why not
+# the log dir is an argument so each logger can only access its own
+# it needs to exist already, which LOG@ handles
+# if s6-log needs to create that dir by itself itll fail
+
+argv rw
+
+# for T timestamps if this is a file and not a symlink into /usr
+ro /etc/localtime
+
+nonet
+scoped

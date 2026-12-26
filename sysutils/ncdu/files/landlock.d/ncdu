@@ -1,0 +1,14 @@
+# ncdu
+# deletes files too, works for whatever it was started on
+
+argv rw
+rw .
+ro ~/.config/ncdu
+ro /etc/ncdu.conf
+
+rw /dev/null
+rw /dev/tty
+
+# the shell that b starts is stuck with this policy
+nonet
+scoped

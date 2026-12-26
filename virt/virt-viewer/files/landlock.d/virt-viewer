@@ -1,0 +1,49 @@
+# virt-viewer and remote-viewer
+# everything it shows comes from the vm or a remote
+
+# .vv files, "delete-this-file" in those only works for ones in ~/Downloads
+argv ro
+rw ~/Downloads
+
+rw ~/.config/virt-viewer
+ro ~/.config/libvirt
+
+# libvirt, for qemu+ssh:// add "ro ~/.ssh" and "rw ~/.ssh/known_hosts"
+rw /run/libvirt
+unix /run/libvirt
+
+# wayland, x11, session bus and pipewire
+rw /run/user
+unix /run/user
+unix /tmp
+
+# gtk
+ro ~/.config/gtk-3.0
+ro ~/.config/user-dirs.dirs
+ro ~/.config/dconf
+ro ~/.icons
+ro ~/.themes
+ro ~/.local/share/icons
+ro ~/.local/share/themes
+ro ~/.local/share/mime
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# certificates and dns
+ro /etc
+
+# gpu and sound, add "rw /dev/bus/usb" to redirect usb devices
+rw /dev/dri
+rw /dev/snd
+ro /sys
+ro /proc
+rw ~/.cache/mesa_shader_cache
+rw ~/.cache/gstreamer-1.0
+
+rw /dev/shm
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty

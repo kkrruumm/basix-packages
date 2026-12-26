@@ -1,6 +1,6 @@
 pkg_name=gnupg
 version=2.5.25
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="GNU Privacy Guard, a complete OpenPGP implementation"
 home_page="https://gnupg.org"
@@ -8,7 +8,7 @@ license="GPL-3.0-or-later"
 dist_files="https://gnupg.org/ftp/gcrypt/gnupg/gnupg-${version}.tar.bz2"
 checksum="8810c55d8cb1384c782938cc42dbac93cb4ecf96a228f44a7a18f92c20af5da1"
 
-use_flags="tls"
+use_flags="tls landlock"
 
 depends="bzip2 libassuan libgcrypt libgpg-error libksba npth sqlite zlib
  $(use_if tls gnutls)"
@@ -27,3 +27,11 @@ configure_args="
     --enable-zip
     --enable-bzip2
     $(use_if tls --enable-gnutls --disable-gnutls)"
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/gpg" 0644 /etc/landlock.d
+        bln gpg /etc/landlock.d/gpgsm
+        bln gpg /etc/landlock.d/gpgv
+    fi
+}

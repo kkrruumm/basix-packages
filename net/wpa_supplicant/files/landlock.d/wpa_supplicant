@@ -1,0 +1,29 @@
+# wpa_supplicant
+# wpa_supplicant runs as root and parses whatever the fuck anyone within
+# radio range is broadcasting, so potential danger
+#
+# /run/wpa_supplicant has to exist before this starts, being able to create it
+# would mean being able to write to all of /run, the run script handles this here
+
+# config, writable because of update_config=1 (save_config in wpa_cli)
+rw /etc/wpa_supplicant
+
+# certificates for eap
+ro /etc/ssl
+
+# control sockets. answers go to a socket that wpa_cli makes in /tmp
+rw /run/wpa_supplicant
+unix /tmp
+
+# wireless devices, and being told about airplane mode
+ro /sys/class/net
+ro /sys/class/ieee80211
+ro /sys/devices
+rw /dev/rfkill
+
+ro /dev/urandom
+rw /dev/null
+
+# it only does raw packets and netlink, which this has nothing to do with
+nonet # read the above comment
+scoped

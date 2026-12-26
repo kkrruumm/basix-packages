@@ -1,0 +1,24 @@
+# sox, play, rec, and soxi
+
+# reads and writes files but it can play and record too
+# new files only work in pwd or beneath it
+argv rw
+rw .
+
+# alsa config, the sound card, and pipewire
+ro /etc/alsa
+ro /etc/asound.conf
+ro ~/.asoundrc
+ro ~/.config/alsa
+rw /dev/snd
+rw /dev/shm
+rw /run/user
+unix /run/user
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+
+nonet # this means it cant play urls
+scoped

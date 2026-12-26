@@ -1,6 +1,6 @@
 pkg_name=jq
 version=1.8.2
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Command-line JSON processor"
 home_page="https://jqlang.github.io/jq/"
@@ -9,7 +9,7 @@ dist_files="https://github.com/jqlang/jq/releases/download/jq-${version}/jq-${ve
 checksum="80f6569efea15b7445aa50fa4e85c4fecb6d5950be788b466b1cb87940af5903"
 wrk_src="jq-${version}"
 
-use_flags="man"
+use_flags="man landlock"
 
 configure_args="
     --disable-static
@@ -25,6 +25,10 @@ post_install() {
     brm /usr/share/doc/jq
 
     use man || brm /usr/share/man/man1/jq.1
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/jq" 0644 /etc/landlock.d
+    fi
 
     blicense COPYING
 }

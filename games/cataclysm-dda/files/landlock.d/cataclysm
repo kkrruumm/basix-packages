@@ -1,0 +1,25 @@
+# cataclysm and cataclysm-tiles
+# it can't create these itself, so before first run:
+#     mkdir -p ~/.local/share/cataclysm-dda ~/.config/cataclysm-dda ~/.cache/cataclysm-dda
+
+rw ~/.local/share/cataclysm-dda
+rw ~/.config/cataclysm-dda
+rw ~/.cache/cataclysm-dda
+
+# only for tiles: wayland, x11, gpu, and sound
+rw /run/user
+unix /run/user
+unix /tmp
+rw /dev/dri
+rw /dev/snd
+ro /sys
+ro /proc
+rw /dev/shm
+ro /etc/fonts
+rw ~/.cache/mesa_shader_cache
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+nonet

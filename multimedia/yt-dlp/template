@@ -5,7 +5,7 @@
 # regardless
 pkg_name=yt-dlp
 version=2026.12.06
-revision=1
+revision=2
 build_style=custom
 short_desc="Feature-rich command-line audio/video downloader"
 home_page="https://github.com/yt-dlp/yt-dlp"
@@ -17,6 +17,8 @@ no_strip=yes
 
 depends="python"
 make_depends="python"
+
+use_flags="landlock"
 
 do_build() {
     rm -f yt-dlp yt_dlp/extractor/lazy_extractors.py
@@ -31,5 +33,10 @@ do_build() {
 
 do_install() {
     bbin yt-dlp
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/yt-dlp" 0644 /etc/landlock.d
+    fi
+
     blicense LICENSE
 }

@@ -1,0 +1,33 @@
+# swayimg
+
+# shows files and dirs given via argv or pwd if there are none
+# it cant delete or change anything, if you have a key for that in your config
+# then this needs to be rw for wherever you use it
+argv ro
+ro .
+
+# config
+ro ~/.config/swayimg
+ro /etc/xdg/swayimg
+
+# gallery thumbnails, mkdir -p ~/.cache/swayimg, it can't create this itself
+rw ~/.cache/swayimg
+
+# fonts
+ro /etc/fonts
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# wayland and sways socket which it uses to place its window
+rw /run/user
+unix /run/user
+
+# only for showing images without a compositor
+rw /dev/dri
+
+rw /dev/shm
+rw /dev/null
+nonet
+scoped

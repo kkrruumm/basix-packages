@@ -6,7 +6,7 @@
 # into at build time
 pkg_name=rust
 version=1.99.1
-revision=2
+revision=3
 build_style=custom
 short_desc="Rust programming language compiler and cargo"
 home_page="https://www.rust-lang.org"
@@ -34,7 +34,7 @@ wrk_src="rustc-${version}-src"
 depends="libressl llvm xz zlib"
 make_depends="curl libressl llvm pkgconf python xz zlib"
 
-use_flags="rustfmt -clippy -docs"
+use_flags="rustfmt landlock -clippy -docs"
 
 do_configure() {
     _tools='"cargo"'
@@ -153,4 +153,8 @@ do_install() {
     # rustlib/src is the standard library source, only useful to rust-analyzer
     brm /usr/lib/rustlib/src /usr/lib/rustlib/uninstall.sh /usr/share/zsh
     if ! use docs; then brm /usr/share/doc; fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/cargo" 0644 /etc/landlock.d
+    fi
 }

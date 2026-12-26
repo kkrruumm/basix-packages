@@ -1,0 +1,22 @@
+# adb and fastboot
+# "adb pull" can only save to pwd or a path that exists already
+#
+# keep in mind starting this from ~ means it can write to all of ~
+
+argv rw
+rw .
+
+# its key, it can't create this itself so mkdir ~/.android prior to first use
+rw ~/.android
+
+# phones
+rw /dev/bus/usb
+ro /sys
+
+ro /etc
+ro /proc
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

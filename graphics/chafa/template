@@ -1,6 +1,6 @@
 pkg_name=chafa
 version=1.18.3
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Versatile and fast Unicode/ASCII/ANSI graphics renderer"
 home_page="https://hpjansson.org/chafa/"
@@ -10,7 +10,7 @@ checksum="5df739a5dfc35d22441a6e73e3afc2b2a4ac8697d5ec80607642014ddbf51688"
 
 # tools is the chafa(1) binary, -tools means only libchafa
 # png, gif, qoi, and xwd come from bundled stuff
-use_flags="man tools jpeg webp -doc -static -completions"
+use_flags="man tools jpeg webp landlock -doc -static -completions"
 
 depends="glib"
 if use tools; then
@@ -46,6 +46,10 @@ post_install() {
         bcompletion tools/completions/bash-completion.sh bash
         bcompletion tools/completions/zsh-completion.zsh zsh
         bcompletion tools/completions/fish-completion.fish fish
+    fi
+
+    if use landlock && use tools; then
+        binstall "$FILESDIR/landlock.d/chafa" 0644 /etc/landlock.d
     fi
     :
 }

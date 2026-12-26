@@ -1,6 +1,6 @@
 pkg_name=mandoc
 version=1.14.6
-revision=1
+revision=2
 build_style=custom
 short_desc="Manpage compiler and the man, apropos, whatis, and makewhatis tools"
 home_page="https://mandoc.bsd.lv"
@@ -10,7 +10,7 @@ checksum="0e1e812610cea4d9a254d161599466abccd3688568f19baeff1c2ed0dae586e483"
 depends="zlib"
 make_depends="zlib"
 
-use_flags="man static"
+use_flags="man static landlock"
 
 do_configure() {
     _ldflags=$LDFLAGS

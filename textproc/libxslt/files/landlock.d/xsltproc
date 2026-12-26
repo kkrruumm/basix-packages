@@ -1,0 +1,18 @@
+# xsltproc
+# no network so files that refer to something on the internet need a catalog for it
+
+# files passed via argv, outputs only if they exist already
+argv rw
+
+# new files can only be made in pwd or beneath it
+# keep in mind starting this from ~ means it can write to all of ~
+rw .
+
+# catalogs
+ro /etc/xml
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+nonet
+scoped

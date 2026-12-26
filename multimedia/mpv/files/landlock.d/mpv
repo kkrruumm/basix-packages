@@ -1,0 +1,53 @@
+# mpv
+# plays whats given via argv or in pwd, + urls
+# mpv starts yt-dlp for those which is stuck with all of this in addition to its own
+# policy
+argv ro
+
+# the directory its started from for subtitles and other files adjacent to a video
+# add whatever else your media is, being given a file doesnt allow the dir its in
+ro .
+ro ~/Videos
+ro ~/Music
+
+# config and lua scripts
+ro ~/.config/mpv
+
+# watch-later positions and cache, mpv cant create these two itself so
+# mkdir -p ~/.local/state/mpv ~/.cache/mpv
+rw ~/.local/state/mpv
+rw ~/.cache/mpv
+
+# screenshots end up in pwd by default which isnt writable
+# set screenshot-directory=~/Pictures/mpv in mpv.conf and create that dir
+rw ~/Pictures/mpv
+
+# for yt-dlp
+ro ~/.config/yt-dlp
+rw ~/.cache/yt-dlp
+
+# certificates, dns, fonts, and alsa config
+ro /etc
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# wayland and pipewire sockets
+rw /run/user
+unix /run/user
+
+# drawing, video decoding, and sound without pipewire
+rw /dev/dri
+rw /dev/snd
+rw /dev/shm
+ro /sys/dev/char
+ro /sys/devices
+rw ~/.cache/mesa_shader_cache
+rw ~/.cache/mesa_shader_cache_db
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

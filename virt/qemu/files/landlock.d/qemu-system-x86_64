@@ -1,0 +1,51 @@
+# qemu, no matter if libvirt or you started it
+# disks and isos of guests must be in one of these places
+# libvirt puts the paths inside of other args so argv doesnt match them, anything else
+# needs a line here
+#
+# a guest that escapes can reach all of these, so the less it knows the better (do you guys like tame impala)
+rw /var/lib/libvirt
+ro ~/Downloads
+rw ~/nemu_vm
+
+# for starting it by hand, "-hda disk.img" and "-cdrom whatever.iso", "-drive file=disk.img"
+# only works in one of the firs listed above, there's no "rw ." here because libvirt starts it
+# in / and then that'd just be everything
+argv rw
+
+# sockets and pid files
+rw /run/libvirt
+unix /run/libvirt
+
+# only the devices guests can use, /dev/bus/usb and /dev/vfio are for passing through usb
+# and pcie devices so add those to this list if you do either of those things
+rw /dev/kvm
+rw /dev/net/tun
+rw /dev/vhost-net
+rw /dev/vhost-vsock
+rw /dev/udmabuf
+rw /dev/hugepages
+rw /dev/ptmx
+rw /dev/pts
+rw /dev/dri
+rw /dev/snd
+rw /dev/shm
+
+# windows and sound
+rw /run/user
+unix /run/user
+unix /tmp
+ro ~/.config/gtk-3.0
+ro ~/.local/share/fonts
+ro /var/cache/fontconfig
+
+# certificates for spice + dns for the user network
+ro /etc
+ro /sys
+ro /proc
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

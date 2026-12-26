@@ -1,6 +1,6 @@
 pkg_name=exiftool
 version=13.69
-revision=1
+revision=2
 build_style=perl-module
 short_desc="Reader and rewriter of EXIF and other metadata in image and media files"
 home_page="https://exiftool.org/"
@@ -10,11 +10,15 @@ checksum="653dda039b3121c0bb05a9d2d07fd2a20ecf54774c1d2c658475b064cae0f7f0"
 depends="perl"
 make_depends="perl"
 
-use_flags="man -doc"
+use_flags="man landlock -doc"
 
 post_install() {
     use man || brm /usr/share/man
 
     # 209 module manpages
     use doc || brm /usr/share/man/man3
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/exiftool" 0644 /etc/landlock.d
+    fi
 }

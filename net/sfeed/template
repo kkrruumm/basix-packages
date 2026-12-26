@@ -1,6 +1,6 @@
 pkg_name=sfeed
 version=2.4
-revision=2
+revision=3
 build_style=gnu-makefile
 short_desc="RSS and Atom feed parser with a curses reader"
 home_page="https://codemadness.org/sfeed-simple-feed-parser.html"
@@ -13,7 +13,7 @@ checksum="f167080b762102e539e1a75321ba12846a90f01e882e4d759a7328cedb205b04"
 #
 # minicurses=sfeed_curses with hardcoded escape sequences
 # instead of terminfo lookups, drops the ncurses dep
-use_flags="curses man doc -minicurses"
+use_flags="curses man doc landlock -minicurses"
 
 # themes/ has mono, mono_highlight, newsboat, and templeos
 _theme=mono
@@ -48,6 +48,15 @@ post_install() {
 
     if ! use doc; then
         brm "/usr/share/doc/$pkg_name"
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/sfeed" 0644 /etc/landlock.d
+        for p in atom html json mbox opml_import plain twtxt web xmlenc; do
+            bln sfeed "/etc/landlock.d/sfeed_$p"
+        done
+        binstall "$FILESDIR/landlock.d/sfeed_frames" 0644 /etc/landlock.d
+        bln sfeed_frames /etc/landlock.d/sfeed_gopher
     fi
 
     blicense LICENSE

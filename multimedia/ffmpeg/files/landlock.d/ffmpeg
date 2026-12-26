@@ -1,0 +1,30 @@
+# ffmpeg
+# reads files given via argv, writes to pwd
+# an output that exists already can be anywhere, a new one cant because theres nothing to allow yet
+#
+# yt-dlp passes paths as file:/some/path which doesnt count as an existing file so
+# wherever that saves stuff needs to be listed here too
+argv rw
+rw .
+rw ~/Videos
+
+# certificates, dns, and fonts for subtitles
+ro /etc
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# hardware encoding and decoding + sound
+rw /dev/dri
+rw /dev/snd
+ro /sys/dev/char
+ro /sys/devices
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+
+nonet # remove this if you pass urls
+scoped

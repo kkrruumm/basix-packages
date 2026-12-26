@@ -1,0 +1,18 @@
+# slurp
+
+# fonts for -d
+ro /etc/fonts
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# the wayland socket
+rw /run/user
+unix /run/user
+
+rw /dev/shm
+rw /tmp
+rw /dev/null
+nonet
+scoped

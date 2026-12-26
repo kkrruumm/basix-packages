@@ -1,6 +1,6 @@
 pkg_name=scdoc
 version=1.11.5
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Simple man page generator written in C99"
 home_page="https://sr.ht/~sircmpwn/scdoc/"
@@ -8,3 +8,11 @@ license="MIT"
 dist_files="https://git.sr.ht/~sircmpwn/scdoc/archive/${version}.tar.gz>scdoc-${version}.tar.gz"
 checksum="3fd37323fc413c43b7962de5f68213a1c244233b22a7020b015c73e710b0f7b4"
 wrk_src="scdoc-$version"
+
+use_flags="landlock"
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/scdoc" 0644 /etc/landlock.d
+    fi
+}

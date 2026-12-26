@@ -1,6 +1,6 @@
 pkg_name=zstd
 version=1.6.0
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Fast real time compression algorithm"
 home_page="https://facebook.github.io/zstd"
@@ -8,7 +8,7 @@ license="BSD-3-Clause OR GPL-2.0-only"
 dist_files="https://github.com/facebook/zstd/releases/download/v${version}/zstd-${version}.tar.gz"
 checksum="0251aabf5ba86cd431ee8e4112eaa36e029ac55b30f5074bda42ed8069e5a780"
 
-use_flags="-lz4 -zlib -lzma"
+use_flags="landlock -lz4 -zlib -lzma"
 
 depends="$(use_if lz4 lz4)
   $(use_if zlib zlib)
@@ -18,3 +18,12 @@ make_depends="$(use_if lz4 lz4)
   $(use_if lzma xz)"
 
 make_build_args="$(use_if lz4 HAVE_LZ4=1 HAVE_LZ4=0) $(use_if zlib HAVE_ZLIB=1 HAVE_ZLIB=0) $(use_if lzma HAVE_LZMA=1 HAVE_LZMA=0)"
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/zstd" 0644 /etc/landlock.d
+        bln zstd /etc/landlock.d/unzstd
+        bln zstd /etc/landlock.d/zstdcat
+        bln zstd /etc/landlock.d/zstdmt
+    fi
+}

@@ -1,0 +1,18 @@
+# ntpd
+# ntpctl is the same program but doesn't use this
+
+ro /etc
+
+# what it chroots into
+ro /var/empty
+
+# it cant create this on its own so the run script does it, without it every boot
+# starts with no clue how far off the clocc is
+rw /var/db/ntpd.drift
+
+# its socket goes in here
+rw /run
+
+ro /dev/urandom
+rw /dev/null
+scoped

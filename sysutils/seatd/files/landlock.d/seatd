@@ -1,0 +1,15 @@
+# seatd
+# hands out gpus, input devices, and terminals so it needs all of these
+
+rw /dev
+ro /sys
+ro /proc
+
+# for -g
+ro /etc/group
+
+# its socket goes in here
+rw /run
+
+nonet
+scoped

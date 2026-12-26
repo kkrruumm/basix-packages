@@ -1,0 +1,9 @@
+# sfeed_frames and sfeed_gopher
+# these save to the working directory
+
+argv ro
+rw .
+
+rw /dev/null
+nonet
+scoped

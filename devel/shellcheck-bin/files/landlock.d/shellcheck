@@ -1,0 +1,14 @@
+# shellcheck
+# prebuilt and not linked with musl
+
+argv ro
+
+# files that a script sources (-x) and .shellcheckrc
+# it looks for that in every dir above the script so ones further up than pwd arent found
+ro .
+ro ~/.shellcheckrc
+ro ~/.config/shellcheckrc
+
+rw /dev/null
+nonet
+scoped

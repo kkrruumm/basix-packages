@@ -1,0 +1,29 @@
+# wget
+# keep in mind starting this from ~ means it can read and write to all of ~
+
+# saves here unless its told otherwise
+rw .
+
+# -P with a dir that exists and files like those given to -i. "-O /somewhere/file"
+# only works if that file already exists or its below one of the dirs in here
+# paths need to be an argument of their own so "--ca-certificate /file" and not "--ca-certificate=/file"
+argv rw
+
+ro /etc/wgetrc
+ro ~/.wgetrc
+ro ~/.netrc
+
+# which sites only want https
+# it cant create this by itself so touch ~/.wget-hsts, without it theres only a warning
+rw ~/.wget-hsts
+
+# certificates and dns
+ro /etc/ssl
+ro /etc/resolv.conf
+ro /etc/hosts
+ro /etc/services
+
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

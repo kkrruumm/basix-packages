@@ -1,0 +1,31 @@
+# cmus
+# where your music is, playlists can't have anything outside of this
+ro ~/Music
+
+# cmus lists the dir its started from for its file browser and complains about / if it cant
+# nothing is wrong here, create a shell wrapper function or something to start it from your
+# music library instead
+
+# config, lib, and playlists
+# if this doesnt exist cmus wants to look through your entire ~/.config and wont start if it cant
+# which is fucking insane, just put your config here and maybe symlink from ~/.config/cmus if you want
+rw ~/.cmus
+
+# its socket for cmus-remote, pipewire, and mpris on the session bus
+rw /run/user
+unix /run/user
+
+# the session bus is in here if it was started with dbus-run-session
+unix /tmp
+
+# alsa config and dns for streams
+ro /etc
+rw /dev/snd
+rw /dev/shm
+
+ro /dev/urandom
+rw /dev/null
+rw /dev/tty
+
+nonet # remove if you play streams
+scoped

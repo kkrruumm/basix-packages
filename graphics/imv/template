@@ -1,6 +1,6 @@
 pkg_name=imv
 version=5.0.1
-revision=3
+revision=4
 build_style=meson
 short_desc="Image viewer for tiling window manager users"
 home_page="https://sr.ht/~exec64/imv/"
@@ -9,7 +9,7 @@ dist_files="https://git.sr.ht/~exec64/imv/archive/v${version}.tar.gz>imv-${versi
 checksum="d8187bf24964664441c552e8168f76d77a197ff6cfa378ed6a68e8a0d727e06a"
 wrk_src="imv-v${version}"
 
-use_flags="man png jpeg webp -qoi -x11"
+use_flags="man png jpeg webp landlock -qoi -x11"
 
 depends="cairo glib inih libgrapheme libxkbcommon mesa pango wayland
  $(use_if jpeg libjpeg-turbo)
@@ -47,6 +47,11 @@ pre_configure() {
 post_install() {
     # asciidoc is not optional upstream
     use man || brm /usr/share/man
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/imv" 0644 /etc/landlock.d
+        bln imv /etc/landlock.d/imv-wayland
+    fi
 
     blicense LICENSE
 }

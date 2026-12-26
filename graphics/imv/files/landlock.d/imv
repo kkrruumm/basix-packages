@@ -1,0 +1,32 @@
+# imv
+# shows files and dirs given via argv
+# with paths on stdin (find | imv or some shit) it cant know about them so
+# list where your pictures are if you use that
+argv ro
+ro ~/.config/imv
+ro /etc/imv_config
+
+# fonts for the overlay
+ro /etc/fonts
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# the wayland socket and the one imv makes for imv-msg
+rw /run/user
+unix /run/user
+
+# drawing and mesas shader stuff
+rw /dev/dri
+ro /sys/dev/char
+ro /sys/devices
+ro /etc/drirc
+rw ~/.cache/mesa_shader_cache
+rw ~/.cache/mesa_shader_cache_db
+
+# keyboard layouts are in /usr
+rw /dev/shm
+rw /dev/null
+nonet
+scoped

@@ -1,0 +1,12 @@
+# lz4 and its other bins
+# the output goes next to the input so for a file elsewhere cd there first
+
+# files given via argv, new ones only in pwd or beneath it
+# keep in mind starting this from ~ means it can write to all of ~
+argv rw
+rw .
+
+rw /tmp
+rw /dev/null
+nonet
+scoped

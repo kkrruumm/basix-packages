@@ -1,0 +1,34 @@
+# gpg, gpgsm, and gpgv
+# the first one that runs starts gpg-agent, keyboxd, and dirmngr
+# those inherit this policy and so does whatever pinentry starts, thats what most of this is for
+
+# files via argv, output goes next to them
+argv rw
+rw .
+
+# it cant create this itself so before first use mkdir -m 700 ~/.gnupg
+rw ~/.gnupg
+unix ~/.gnupg
+rw /run/user
+unix /run/user
+unix /tmp
+
+# config, certificates, and dns
+ro /etc
+
+# pinentry
+ro ~/.config/gtk-3.0
+ro ~/.local/share/fonts
+ro /var/cache/fontconfig
+rw /dev/shm
+rw /dev/tty
+rw /dev/pts
+
+ro /dev/random
+ro /dev/urandom
+rw /tmp
+rw /var/tmp
+rw /dev/null
+
+# nonet is left out because dirmngr needs it for keyservers, scoped is left out because
+# git and whatever else starts this needs to be able to talk to the agent

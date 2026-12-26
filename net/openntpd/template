@@ -1,13 +1,13 @@
 pkg_name=openntpd
 version=7.9p1
-revision=5
+revision=6
 build_style=gnu-configure
 short_desc="Lightweight NTP daemon ported from OpenBSD"
 home_page="https://www.openntpd.org/"
 license="ISC"
 dist_files="https://ftp.openbsd.org/pub/OpenBSD/OpenNTPD/openntpd-${version}.tar.gz"
 checksum="f72a718ddf5aca55fa6039dd7d7fbb085d1aad7819c770906c6508013fbdb4ad"
-use_flags="constraints services"
+use_flags="constraints services landlock"
 
 depends="$(usev constraints libressl)"
 make_depends="linux-headers
@@ -34,6 +34,10 @@ post_install() {
         bcopy "$FILESDIR/sv/." /etc/sv
         find "$DESTDIR/etc/sv" -type f \
             \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/ntpd" 0644 /etc/landlock.d
     fi
 
     blicense COPYING

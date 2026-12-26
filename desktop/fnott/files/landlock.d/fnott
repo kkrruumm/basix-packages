@@ -1,0 +1,35 @@
+# fnott
+# shows whatever any program sends it which includes paths to images
+# those only work from the places below, anything else is shown without its image
+#
+# section-helper (fuzzel or whatever) and play-sound start other programs
+# which inherit this policy
+
+ro ~/.config/fnott
+ro /etc/xdg/fnott
+
+# fnott gets your home directory from here and crashes if it cant
+ro /etc/passwd
+
+# icons and images that programs put in /tmp
+ro ~/.icons
+ro ~/.local/share/icons
+rw /tmp
+
+# fonts
+ro /etc/fonts
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# wayland and its socket for fnottctl and the session bus
+# the session bus is in /tmp if it was started with dbus-run-session
+rw /run/user
+unix /run/user
+unix /tmp
+
+rw /dev/shm
+rw /dev/null
+nonet
+scoped

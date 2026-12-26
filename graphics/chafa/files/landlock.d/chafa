@@ -1,0 +1,12 @@
+# chafa
+# only reads the files it is given or stdin
+
+# files given via argv, nothing else can be read
+argv ro
+
+# temporary files and somewhere to throw output away
+rw /tmp
+rw /dev/null
+
+nonet
+scoped

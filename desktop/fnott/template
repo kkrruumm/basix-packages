@@ -1,6 +1,6 @@
 pkg_name=fnott
 version=1.8.0
-revision=1
+revision=2
 build_style=meson
 short_desc="Keyboard driven and lightweight Wayland notification daemon"
 home_page="https://codeberg.org/dnkl/fnott"
@@ -9,7 +9,7 @@ dist_files="https://codeberg.org/dnkl/fnott/archive/${version}.tar.gz>fnott-${ve
 checksum=""9ba4f3786440c413be8812150aa871fbc4aa713806a1c067dd8138ca3971bfbe
 wrk_src="fnott"
 
-use_flags="man -doc -completions"
+use_flags="man landlock -doc -completions"
 
 depends="dbus fcft fontconfig libpng pixman wayland"
 make_depends="dbus fcft fontconfig libpng meson pixman pkgconf tllist wayland
@@ -28,6 +28,10 @@ post_install() {
         brm /usr/share/fish
     fi
     use doc || brm "/usr/share/doc/$pkg_name"
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/fnott" 0644 /etc/landlock.d
+    fi
 
     blicense LICENSE
 }

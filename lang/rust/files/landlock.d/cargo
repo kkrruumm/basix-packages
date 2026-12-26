@@ -1,0 +1,37 @@
+# cargo
+# build scripts and proc macros are untrusted code, this attempts to keep them out of
+# ~ and likewise
+#
+# "cargo run" and "cargo test" start your program with this policy too, if that needs more
+# then start it from target/ by hand
+#
+# start it from the root of a workspace, it can't go up the tree
+# a path dependency outside of that needs to be given a line here
+rw .
+argv rw
+
+# build scripts, tests, and your program are run from target/, doctests from /tmp
+rx .
+rx /tmp
+rx ~/.cargo
+
+# mkdir ~/.cargo prior to first run
+# this has the token for crates.io in it if you've ever used "cargo login" and
+# "cargo install" puts programs here
+rw ~/.cargo
+
+# git dependencies
+ro ~/.gitconfig
+ro ~/.config/git
+
+# certificates, dns, and the compiler looks around in these
+ro /etc
+ro /proc
+ro /sys
+
+ro /dev/urandom
+rw /dev/shm
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

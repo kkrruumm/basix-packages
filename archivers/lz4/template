@@ -1,6 +1,6 @@
 pkg_name=lz4
 version=1.11.1
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Extremely fast lossless compression algorithm"
 home_page="https://lz4.org"
@@ -10,7 +10,16 @@ checksum="014c3b145ea43c4290396744b4ebd4439072f79c217c688a30b7086fb699819e"
 
 make_depends="make"
 
+use_flags="landlock"
+
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/lz4" 0644 /etc/landlock.d
+        bln lz4 /etc/landlock.d/unlz4
+        bln lz4 /etc/landlock.d/lz4cat
+        bln lz4 /etc/landlock.d/lz4c
+    fi
+
     blicense lib/LICENSE LICENSE.lib
     blicense programs/COPYING COPYING.programs
 }

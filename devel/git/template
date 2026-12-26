@@ -1,6 +1,6 @@
 pkg_name=git
 version=2.56.1
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Distributed version control system"
 home_page="https://git-scm.com"
@@ -10,7 +10,7 @@ checksum="5e2bf88828f5eecf963b2df85fc5d7959025154879c1ace4787f4db3c4884125 0691a
 depends="curl zlib"
 make_depends="curl zlib"
 
-use_flags="man -perl -python"
+use_flags="man landlock -perl -python"
 
 configure_args="
     --libexecdir=/usr/lib

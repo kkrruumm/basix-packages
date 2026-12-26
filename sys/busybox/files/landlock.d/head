@@ -1,0 +1,12 @@
+# head, tail, wc, cut, tr, uniq, od, and diff
+# these only read the files they are given or stdin
+
+# files passed via argv, nothing else can be read
+argv ro
+
+# temporary files and somewhere to throw output away
+rw /tmp
+rw /dev/null
+
+nonet
+scoped

@@ -1,0 +1,23 @@
+# rtorrent
+# everything in here needs to match your rtorrent.rc, it has no default place for anything
+# other than pwd, for whats in this file thatd be
+#   directory.default.set = ~/Downloads
+#   session.path.set = ~/.local/share/rtorrent
+#
+# mkdir -p ~/.local/share/rtorrent, it cant create this on its own
+
+ro ~/.rtorrent.rc
+ro ~/.config/rtorrent
+rw ~/.local/share/rtorrent
+rw ~/Downloads
+
+# .torrent files via argv
+argv ro
+
+# certificates and dns
+ro /etc
+
+ro /dev/urandom
+rw /dev/null
+rw /dev/tty
+scoped

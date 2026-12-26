@@ -1,0 +1,16 @@
+# virtlogd
+# writes the output of guests to log files
+
+ro /etc
+rw /var/log/libvirt
+rw /run/libvirt
+
+# its pid file goes in here
+rw /run
+unix /run/dbus
+
+ro /proc
+ro /sys
+rw /dev/null
+nonet
+scoped

@@ -1,0 +1,12 @@
+# wl-copy
+# wl-paste isnt confined intentionally, "wl-paste --watch program" would confine its child
+
+# the wayland socket
+rw /run/user
+unix /run/user
+
+rw /dev/shm
+rw /tmp
+rw /dev/null
+nonet
+scoped

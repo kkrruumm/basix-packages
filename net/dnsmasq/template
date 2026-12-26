@@ -1,6 +1,6 @@
 pkg_name=dnsmasq
 version=2.93
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Lightweight DNS forwarder and DHCP server"
 home_page="https://thekelleys.org.uk/dnsmasq/doc.html"
@@ -10,7 +10,7 @@ checksum="1f105a064239a1abc406c6fb0f2c727826074ef0441ae81b536f8985ae177790"
 
 # libvirt doesnt need any of these
 # and libvirt is the reason this package is here at all
-use_flags="-dbus -dnssec"
+use_flags="landlock -dbus -dnssec"
 
 depends="$(use_if dbus dbus)
  $(use_if dnssec nettle)"
@@ -35,6 +35,11 @@ do_install() {
 
 post_install() {
     bconf dnsmasq.conf.example dnsmasq.conf
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/dnsmasq" 0644 /etc/landlock.d
+    fi
+
     blicense COPYING
     blicense COPYING-v3
 }

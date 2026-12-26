@@ -1,6 +1,6 @@
 pkg_name=profanity
 version=0.20.0
-revision=2
+revision=3
 build_style=meson
 short_desc="Console based XMPP client"
 home_page="https://profanity-im.github.io"
@@ -17,7 +17,7 @@ checksum="e184619e99a43824762e8fa2baf9b3eb0ca35d9c6ee17ea1343eaa15a1d46d95"
 # gtk: tray icon and clipboard paste (/paste) via gtk3
 # pixbuf: scale avatars before uploading them via gdk-pixbuf
 # themes: install the bundled color themes
-use_flags="man doc themes otr omemo -notify -pgp -pixbuf"
+use_flags="man doc themes otr omemo landlock -notify -pgp -pixbuf"
 
 depends="curl glib libstrophe ncurses readline sqlite
  $(use_if notify libnotify)
@@ -54,4 +54,8 @@ pre_configure() {
 post_install() {
     use man || brm /usr/share/man
     use doc || brm "/usr/share/doc/$pkg_name"
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/profanity" 0644 /etc/landlock.d
+    fi
 }

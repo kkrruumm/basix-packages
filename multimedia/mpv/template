@@ -1,6 +1,6 @@
 pkg_name=mpv
 version=0.42.0
-revision=1
+revision=2
 build_style=meson
 short_desc="Media player based on MPlayer and mplayer2"
 home_page="https://mpv.io"
@@ -11,7 +11,7 @@ checksum="ec7ee7129bf0b82eeeedd87d82a02f83e2bb50da48b2a79bb16e80e222a2800f"
 # there's no x11 here because it requires a bunch of extra packages
 # that aren't needed for other things at the moment and i only care to
 # support wlroots stuff anyway in the main repo
-use_flags="man alsa pipewire vaapi vulkan lcms archive jpeg lua -sixel"
+use_flags="man alsa pipewire vaapi vulkan lcms archive jpeg lua landlock -sixel"
 
 depends="ffmpeg libass libdisplay-info libdrm libplacebo libxkbcommon mesa
  wayland zlib
@@ -96,5 +96,9 @@ configure_args="
     $(use_if vulkan -Dvulkan=enabled -Dvulkan=disabled)"
 
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/mpv" 0644 /etc/landlock.d
+    fi
+
     blicense LICENSE.GPL
 }

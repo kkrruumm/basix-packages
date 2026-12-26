@@ -18,4 +18,5 @@ else
 fi
 
 exec 2>&1
+mkdir -p /run/wpa_supplicant
 exec wpa_supplicant $OPTS

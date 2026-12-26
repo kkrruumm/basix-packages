@@ -1,0 +1,34 @@
+# dhcpcd
+# hooks like dhcpcd-run-hooks, resolvconf, wpa_cli are stuck with this policy as well
+#
+# it cant create these dirs, so the run scripts of this and ntab do
+# if something else starts it, that needs mkdir -p /run/dhcpcd /run/resolvconf
+
+# config and it writes to resolv.conf which has to exist already
+ro /etc
+rw /etc/resolv.conf
+
+# leases and the duid
+rw /var/db/dhcpcd
+rw /var/lib/dhcpcd
+
+# pid files, its socket, and whatever resolvconf keeps
+rw /run/dhcpcd
+unix /run/dhcpcd
+rw /run/resolvconf
+rw /run/wpa_supplicant
+unix /run/wpa_supplicant
+
+# to notice when its in a network namespace
+ro /run/netns
+
+# interfaces and their settings
+ro /sys
+ro /proc
+rw /proc/sys/net
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+
+# "scoped" is left out because "dhcpcd -k" and the like need to signal the already running one

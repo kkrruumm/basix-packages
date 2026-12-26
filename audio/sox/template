@@ -1,6 +1,6 @@
 pkg_name=sox
 version=14.9.0.1
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Sound eXchange, the Swiss Army knife of audio manipulation (sox_ng fork)"
 home_page="https://codeberg.org/sox_ng/sox_ng"
@@ -12,7 +12,7 @@ wrk_src="sox_ng-${version}"
 # lame, twolame, libid3tag, libsndfile, wavpack, libao, sndio, pulseaudio,
 # opencore-amr, ladspa, fftw and speexdsp arent packaged yet so just hard disabled atm
 # gsm and lpc10 are bundled so always built
-use_flags="man alsa flac mad opus vorbis png -magic -ffmpeg"
+use_flags="man alsa flac mad opus vorbis png landlock -magic -ffmpeg"
 
 depends="
  $(use_if alsa alsa-lib)
@@ -69,6 +69,13 @@ configure_args="
 
 post_install() {
     use man || brm /usr/share/man
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/sox" 0644 /etc/landlock.d
+        bln sox /etc/landlock.d/play
+        bln sox /etc/landlock.d/rec
+        bln sox /etc/landlock.d/soxi
+    fi
 
     blicense COPYING
 }

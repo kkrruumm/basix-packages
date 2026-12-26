@@ -1,6 +1,6 @@
 pkg_name=flac
 version=1.5.0
-revision=1
+revision=2
 build_style=cmake
 short_desc="Free Lossless Audio Codec"
 home_page="https://xiph.org/flac/"
@@ -10,6 +10,8 @@ checksum="2adca3cd8da4b577ebb9c12e73c91cf6f6a7feb7485b3f003853b82710bada84"
 depends="libogg"
 make_depends="cmake libogg pkgconf samurai"
 
+use_flags="landlock"
+
 configure_args="
     -DBUILD_SHARED_LIBS=ON
     -DBUILD_TESTING=OFF
@@ -17,3 +19,10 @@ configure_args="
     -DBUILD_DOCS=OFF
     -DINSTALL_MANPAGES=OFF
     -DWITH_OGG=ON"
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/flac" 0644 /etc/landlock.d
+        bln flac /etc/landlock.d/metaflac
+    fi
+}

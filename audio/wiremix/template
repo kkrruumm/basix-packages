@@ -1,6 +1,6 @@
 pkg_name=wiremix
 version=0.11.0
-revision=1
+revision=2
 build_style=cargo
 short_desc="TUI audio mixer for PipeWire"
 home_page="https://github.com/tsowell/wiremix"
@@ -12,7 +12,7 @@ make_depends="clang pipewire pkgconf rust"
 
 allow_network=yes
 
-use_flags="config doc -desktop -trace"
+use_flags="config doc landlock -desktop -trace"
 
 cargo_args="$(usev trace --features=trace)"
 
@@ -32,6 +32,10 @@ post_install() {
     if use doc; then
         bdoc README.md
         bdoc CHANGELOG.md
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/wiremix" 0644 /etc/landlock.d
     fi
 
     blicense LICENSE-MIT

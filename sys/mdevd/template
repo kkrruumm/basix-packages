@@ -1,6 +1,6 @@
 pkg_name=mdevd
 version=0.1.8.2
-revision=8
+revision=9
 build_style=configure
 short_desc="Mdev-compatible Linux hotplug manager daemon"
 home_page="https://skarnet.org/software/mdevd"
@@ -8,7 +8,7 @@ license="ISC"
 dist_files="https://skarnet.org/software/mdevd/mdevd-${version}.tar.gz"
 checksum="74975dbb8f48f60076aaf85ffe44a9eb892155ad9e9481f08c1fae8382b9b835"
 
-use_flags="-nsss static services doc"
+use_flags="landlock -nsss static services doc"
 
 depends="skalibs"
 make_depends="skalibs"

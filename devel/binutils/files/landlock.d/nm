@@ -1,0 +1,11 @@
+# nm
+
+argv ro
+
+# lists of arguments in a file (@file)
+ro .
+
+rw /tmp
+rw /dev/null
+nonet
+scoped

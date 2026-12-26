@@ -1,6 +1,6 @@
 pkg_name=grim
 version=1.5.0
-revision=1
+revision=2
 build_style=meson
 short_desc="Grab images from a Wayland compositor"
 home_page="https://gitlab.freedesktop.org/emersion/grim"
@@ -9,7 +9,7 @@ dist_files="https://gitlab.freedesktop.org/emersion/grim/-/archive/v${version}/g
 checksum="69f718894d59ddd6dcc7c963c4ea620b3307c9bd34b26a7eeedd071d5b713e09"
 wrk_src="grim-v${version}"
 
-use_flags="man jpeg"
+use_flags="man jpeg landlock"
 
 depends="libpng pixman wayland
  $(use_if jpeg libjpeg-turbo)"
@@ -23,5 +23,9 @@ configure_args="
     $(use_if man -Dman-pages=enabled -Dman-pages=disabled)"
 
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/grim" 0644 /etc/landlock.d
+    fi
+
     blicense LICENSE
 }

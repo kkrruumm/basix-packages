@@ -1,6 +1,6 @@
 pkg_name=lvm2
 version=2.03.44
-revision=1
+revision=2
 build_style=custom
 short_desc="Logical volume manager and device mapper"
 home_page="https://sourceware.org/lvm2/"
@@ -11,7 +11,7 @@ depends="libaio util-linux"
 make_depends="libaio util-linux"
 wrk_src="LVM2.${version}"
 
-use_flags="-udev -selinux"
+use_flags="landlock -udev -selinux"
 
 do_configure() {
     LDFLAGS="$LDFLAGS -Wl,--undefined-version"

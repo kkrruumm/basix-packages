@@ -1,6 +1,6 @@
 pkg_name=swayimg
 version=5.7
-revision=1
+revision=2
 build_style=meson
 short_desc="Lightweight image viewer for Wayland display servers"
 home_page="https://github.com/artemsen/swayimg"
@@ -11,7 +11,7 @@ checksum="667afb162f0b8a1c3d59a1b42bccdc560e9d212db7c6e052a44fe2c8aaf4aaec"
 # exr, gif, heif, avif, jp2, jxl, krita, svg, tiff, sixel, raw and exif
 # have no package here so they're hard disabled
 # bmp, dicom, farbfeld, pnm, qoi, tga and xbm are built in and always on
-use_flags="man doc completions drm jpeg webp -video"
+use_flags="man doc completions drm jpeg webp landlock -video"
 
 depends="fontconfig freetype libpng libxkbcommon luajit wayland
  $(use_if drm libdrm)
@@ -62,6 +62,10 @@ post_install() {
     if use completions; then
         bcompletion extra/bash.completion bash
         bcompletion extra/zsh.completion zsh
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/swayimg" 0644 /etc/landlock.d
     fi
     :
 }

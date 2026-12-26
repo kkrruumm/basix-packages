@@ -6,4 +6,4 @@ set -e
 mkdir -p "$BROGUE_HOME"
 cd "$BROGUE_HOME"
 
-exec /usr/libexec/brogue/brogue "$@"
+exec /usr/libexec/brogue/brogue-bin "$@"

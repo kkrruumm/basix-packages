@@ -1,6 +1,6 @@
 pkg_name=cloc
 version=2.12
-revision=1
+revision=2
 build_style=custom
 short_desc="Count lines of code, comment and blank lines by language"
 home_page="https://github.com/AlDanial/cloc"
@@ -10,7 +10,7 @@ checksum="037b28434971c1b73a753e8e75476e4056da9ce3a1eeb6f9cf4e2624674d502a"
 depends="perl"
 make_depends="perl"
 
-use_flags="man"
+use_flags="man landlock"
 
 do_build() {
     if use man; then
@@ -23,6 +23,10 @@ do_install() {
 
     if use man; then
         bman Unix/cloc.1
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/cloc" 0644 /etc/landlock.d
     fi
 
     blicense LICENSE

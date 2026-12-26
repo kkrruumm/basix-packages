@@ -1,0 +1,32 @@
+# policy for binaries considered "foreign," to enable this copy it to /etc/landlock.d/.foreign
+# 
+# this is the policy for any binary that isnt owned by root or that other users can write to,
+# including your own scripts
+#
+# binaries owned by root are never considered foreign, but those that dont start other programs
+# through musl (golang, anything prebuilt) can execute something foreign without it being
+# picked up, so give those a policy too
+#
+# keep in mind that mistakes in this file may prevent every foreign file from being able to execute
+#
+# system config anf info, /usr doesnt need to be listed as its always allowed
+ro /etc
+ro /proc
+ro /sys
+
+# devices that pretty much everything expect to be available
+ro /dev/urandom
+rw /dev/null
+rw /dev/tty
+
+rw /tmp
+
+# the dir the program is being started from, keep in mind that running something from
+# ~ allows all of your home directory which may include things like ssh keys
+rx .
+rw .
+
+# files and dirs given to it via argv
+argv rw
+
+# nonet and scoped are left unspecified here, figure out what you want to do

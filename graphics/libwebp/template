@@ -1,6 +1,6 @@
 pkg_name=libwebp
 version=1.6.0
-revision=1
+revision=2
 build_style=cmake
 short_desc="WebP image format library and tools"
 home_page="https://developers.google.com/speed/webp"
@@ -12,7 +12,7 @@ make_depends="cmake
  $(use_if tools "libjpeg-turbo libpng")"
 depends="$(use_if tools "libjpeg-turbo libpng")"
 
-use_flags="-tools"
+use_flags="landlock -tools"
 
 configure_args="
     -DBUILD_SHARED_LIBS=ON
@@ -30,6 +30,14 @@ configure_args="
 
 post_install() {
     use man || brm /usr/share/man
+
+    if use landlock && use tools; then
+        binstall "$FILESDIR/landlock.d/cwebp" 0644 /etc/landlock.d
+        bln cwebp /etc/landlock.d/dwebp
+        bln cwebp /etc/landlock.d/webpmux
+        bln cwebp /etc/landlock.d/img2webp
+        binstall "$FILESDIR/landlock.d/webpinfo" 0644 /etc/landlock.d
+    fi
 
     blicense COPYING
 }

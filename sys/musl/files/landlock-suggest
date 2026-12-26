@@ -1,0 +1,68 @@
+#!/bin/sh
+# landlock-suggest [name]
+# this converts a landlock denial log into a policy line that
+# would have allowed the action
+#
+# when given a name, e.g. `touch`, it will print only for that item,
+#   "<name>: <line>  # <what was denied>"
+#
+# this reads the kernel log so it needs root and audit=1 enabled on cmdline
+# if kernel.printk_ratelimit is at its default most denials wont be logged
+#
+# dont just copy the output into a policy, pay attention to what you're doing
+
+dmesg | awk -v want="$1" '
+# value of key in the current line w/o quotes or nothing
+function field(key,   value) {
+    if (!match($0, " " key "=(\"[^\"]*\"|[^ ]*)")) {
+        return ""
+    }
+    # what matched is the space, the key, the =, and then the value
+    value = substr($0, RSTART + length(key) + 2, RLENGTH - length(key) - 2)
+    gsub(/"/, "", value)
+    return value
+}
+
+# the policy line that would allow the blocked action
+function suggest(blocker, path) {
+    # there is no allowing only some of these
+    if (blocker ~ /^net\./) return "remove nonet"
+    if (blocker ~ /^scope\./) return "remove scoped"
+
+    if (blocker ~ /resolve_unix/) return "unix " path
+    if (blocker ~ /write|make|remove|refer|truncate|ioctl/) return "rw " path
+    if (blocker ~ /execute/) return "rx " path
+    return "ro " path
+}
+
+# the kernel keeps only the first 15 chars
+BEGIN { want = substr(want, 1, 15) }
+
+/audit: type=1423 / {
+    count++
+    domain[count] = field("domain")
+    blocker[count] = field("blockers")
+    path[count] = field("path")
+}
+
+# a secondary one without a name is logged when the domain isg one
+/audit: type=1424 / {
+    if (field("comm") != "") {
+        name[field("domain")] = field("comm")
+    }
+}
+
+# the name comes after the first denial so nothing can print until the end
+END {
+    for (i = 1; i <= count; i++) {
+        who = (domain[i] in name) ? name[domain[i]] : "?"
+        if (want != "" && who != want) {
+            continue
+        }
+        line = suggest(blocker[i], path[i])
+        # the same thing is usually denied more than once
+        if (!seen[who, line]++) {
+            printf "%s: %s   # %s\n", who, line, blocker[i]
+        }
+    }
+}'

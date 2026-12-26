@@ -1,0 +1,12 @@
+# ls, du, and stat
+# these should only ever need read access to things
+
+# the entire fs, file perms still apply as usual
+ro /
+
+# somewhere to throw output away and the terminal
+rw /dev/null
+rw /dev/tty
+
+nonet
+scoped

@@ -1,0 +1,33 @@
+# yt-dlp
+# saves to pwd, ~/Videos, or any existing dir given with -P
+# yt-dlp starts ffmpeg to put things together so ffmpegs policy has to allow the same places
+#
+# keep in mind starting this from ~ means it can write to all of ~, and this is a particular
+# case because given a js engine you're quite literally running google js on your system as
+# your user, which is questionable at best
+
+rw .
+rw ~/Videos
+
+# -P and files like those given to --cookies or -a
+argv rw
+
+# config, plugins
+ro ~/.config/yt-dlp
+ro ~/.netrc
+
+# it cant create this itself so mkdir -p ~/.cache/yt-dlp, without it everything will work
+# but some sits may be slower
+rw ~/.cache/yt-dlp
+
+# --cookies-from-browser needs the profile of your browser here, which includes all of
+# your logins so only add it if you really actually genuinely think you need that
+
+# certificates and dns
+ro /etc
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

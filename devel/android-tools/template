@@ -1,6 +1,6 @@
 pkg_name=android-tools
 version=37.0.1
-revision=1
+revision=2
 build_style=cmake
 short_desc="Android platform tools (adb, fastboot and friends)"
 home_page="https://github.com/nmeum/android-tools"
@@ -15,7 +15,7 @@ checksum="2855c8fe476b9c5b76266f9cadf7fae5d681fdbd567a6a3d467c5c65ab903d03"
 # and just want to adb start-server whenever they need it as their user
 #
 # note that you'll need to add your androids ids to your mdev config, you can pull those from dmesg
-use_flags="man -python -completions -services"
+use_flags="man landlock -python -completions -services"
 
 # for mdev.conf mostly
 system_groups="adbusers"
@@ -63,6 +63,11 @@ post_install() {
         bcopy "$FILESDIR/sv/." /etc/sv
         find "$DESTDIR/etc/sv" -type f \
             \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/adb" 0644 /etc/landlock.d
+        bln adb /etc/landlock.d/fastboot
     fi
 
     blicense LICENSE

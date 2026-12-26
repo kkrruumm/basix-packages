@@ -1,6 +1,6 @@
 pkg_name=libjpeg-turbo
 version=3.2.1
-revision=1
+revision=2
 build_style=cmake
 short_desc="JPEG image codec with accelerated baseline compression and decompression"
 home_page="https://libjpeg-turbo.org"
@@ -9,8 +9,18 @@ dist_files="https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/${v
 checksum="a02ede54045926bf7edbda4782ab734b79940eca34c7c28e2bd4d364de148253"
 make_depends="cmake nasm pkgconf samurai"
 
+use_flags="landlock"
+
 configure_args="
     -DENABLE_STATIC=OFF
     -DWITH_JPEG8=ON
     -DWITH_TURBOJPEG=ON
     -DCMAKE_SKIP_INSTALL_RPATH=ON"
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/djpeg" 0644 /etc/landlock.d
+        bln djpeg /etc/landlock.d/cjpeg
+        bln djpeg /etc/landlock.d/jpegtran
+    fi
+}

@@ -1,6 +1,6 @@
 pkg_name=openrsync
 version=0.5.0.20260729
-revision=2
+revision=3
 build_style=configure
 short_desc="BSD licensed implementation of the rsync protocol"
 home_page="https://github.com/kristapsdz/openrsync"
@@ -13,7 +13,7 @@ wrk_src="openrsync-${_commit}"
 depends="musl-fts zlib"
 make_depends="musl-fts pkgconf zlib"
 
-use_flags="man rsync_symlink"
+use_flags="man rsync_symlink landlock"
 
 do_configure() {
     printf 'HAVE_FTS=1\n' > configure.local
@@ -36,6 +36,13 @@ post_install() {
 
     if use rsync_symlink; then
         bln openrsync /usr/bin/rsync
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/openrsync" 0644 /etc/landlock.d
+        if use rsync_symlink; then
+            bln openrsync /etc/landlock.d/rsync
+        fi
     fi
 
     blicense LICENSE.md

@@ -1,13 +1,13 @@
 pkg_name=wpa_supplicant
 version=2.12.2
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="WPA/WPA2/WPA3 and IEEE 802.1X supplicant"
 home_page="https://w1.fi/wpa_supplicant/"
 license="BSD-3-Clause"
 dist_files="https://w1.fi/releases/wpa_supplicant-${version}.tar.gz"
 checksum="a4c5b8d9706c6e73593019bda47b734d342a6e3dea312a8beabf83a4f2fce7ea"
-use_flags="readline man services -dbus"
+use_flags="readline man services landlock -dbus"
 build_wrk_src="wpa_supplicant"
 depends="libnl libressl $(usev dbus) $(usev readline)"
 make_depends="libnl libressl linux-headers pkgconf $(usev dbus) $(usev readline "ncurses readline")"
@@ -53,6 +53,10 @@ post_install() {
         bcopy "$FILESDIR/sv/." /etc/sv
         find "$DESTDIR/etc/sv" -type f \
             \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/wpa_supplicant" 0644 /etc/landlock.d
     fi
 
     blicense ../COPYING

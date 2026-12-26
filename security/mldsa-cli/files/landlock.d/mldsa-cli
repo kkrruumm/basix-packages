@@ -1,0 +1,8 @@
+# mldsa-cli
+# the secret key only goes through stdin and stdout which are handled by the shell
+# everything else is a file passed in via argv and is only read
+argv ro
+
+# if a signing tool wants to talk to anything else its been fucked with
+nonet
+scoped

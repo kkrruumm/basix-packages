@@ -1,6 +1,6 @@
 pkg_name=ncdu
 version=1.22
-revision=3
+revision=4
 build_style=gnu-configure
 short_desc="Disk usage analyzer with an ncurses interface"
 home_page="https://dev.yorhel.nl/ncdu"
@@ -11,12 +11,16 @@ depends="ncurses"
 
 make_depends="linux-headers ncurses pkgconf"
 
-use_flags="man"
+use_flags="man landlock"
 
 configure_args="--with-ncursesw"
 
 post_install() {
     use man || brm /usr/share/man/man1/ncdu.1
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/ncdu" 0644 /etc/landlock.d
+    fi
 
     blicense COPYING
 }

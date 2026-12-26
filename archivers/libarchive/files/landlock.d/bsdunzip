@@ -1,0 +1,15 @@
+# bsdunzip
+# -d only works with a directory that exists or one in pwd 
+
+# files given via argv, new ones only in pwd or beneath it
+# keep in mind starting this from ~ means it can write to all of ~
+argv rw
+rw .
+
+# asks for passwords here
+rw /dev/tty
+
+rw /tmp
+rw /dev/null
+nonet
+scoped

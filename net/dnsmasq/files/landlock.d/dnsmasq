@@ -1,0 +1,23 @@
+# dnsmasq
+# dnsmasq runs as root and responds to dns and dhcp from the network, so potential for danger
+# on basix dnsmasq is really just here for libvirt which starts an instance for each of its
+# networks
+
+# dnsmasq.conf, resolv.conf, hosts, passwd
+ro /etc
+
+# leases
+rw /var/lib/misc
+
+# libvirt stores configs and leases here and has dnsmasq run a helper that needs these
+rw /var/lib/libvirt/dnsmasq
+
+# pid files, all of it because the helper wants to create /run/leaseshelper.pid
+rw /run
+
+ro /proc
+ro /sys/class/net
+ro /sys/devices
+ro /dev/urandom
+rw /dev/null
+scoped

@@ -1,0 +1,29 @@
+# openrsync
+# paths need to exist already or be in pwd
+# for a new dir somewhere else, mkdir it first
+#
+# keep in mind starting this from ~ means it can write to all of ~ and so does being the
+# remote end because ssh starts it there
+
+argv rw
+rw .
+
+# usual places for backups
+rw /mnt
+rw /media
+
+# this starts ssh which is stuck with this policy too
+# that needs to read your keys unless they're all in an agent, if so then
+# replace "ro ~/.ssh" with "ro ~/.ssh/config"
+ro ~/.ssh
+rw ~/.ssh/known_hosts
+unix ~/.ssh
+unix /run/user
+unix /tmp
+
+# ssh config, dns, and names of owners
+ro /etc
+
+rw /tmp
+rw /dev/null
+rw /dev/tty

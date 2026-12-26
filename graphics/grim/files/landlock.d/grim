@@ -1,0 +1,16 @@
+# grim
+# without a filename it saves to ~/Pictures if thats configured or pwd
+rw .
+rw ~/Pictures
+argv rw
+ro ~/.config/user-dirs.dirs
+
+# the wayland socket
+rw /run/user
+unix /run/user
+
+rw /dev/shm
+rw /tmp
+rw /dev/null
+nonet
+scoped

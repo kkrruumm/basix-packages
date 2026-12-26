@@ -1,0 +1,32 @@
+# profanity
+# everything it keeps is in these two, it cant create them on its own so
+# mkdir -p ~/.config/profanity ~/.local/share/profanity
+#
+# opening links and /editor start other programs which inherit this policy
+# a browser wont work like that unless its already running
+
+rw ~/.config/profanity
+
+# history, omemo and otr keys, plugins, and downloads
+rw ~/.local/share/profanity
+
+# files for /sendfile have to be in here
+ro ~/Downloads
+
+# certificates and dns
+ro /etc
+
+# add rw ~/.gnupg if profanity was built with the pgp use flag
+
+# notifications
+rw /run/user
+unix /run/user
+
+# the session bus is in here if it was started with dbus-run-session
+unix /tmp
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

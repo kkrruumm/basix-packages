@@ -1,0 +1,9 @@
+# sfeed, and all of the converters that come with it
+# not for sfeed_update and sfeed_curses, those start other programs
+
+# files with feeds
+argv ro
+
+rw /dev/null
+nonet
+scoped

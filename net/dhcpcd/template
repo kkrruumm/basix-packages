@@ -1,6 +1,6 @@
 pkg_name=dhcpcd
 version=10.5.3
-revision=1
+revision=2
 build_style=configure
 short_desc="DHCP and IPv6 router advertisement client"
 home_page="https://github.com/NetworkConfiguration/dhcpcd"
@@ -10,7 +10,7 @@ checksum="286faadab7b5070b84177076fbbc95de46786c9643ec8cd989e9a9a00cae2df1"
 
 make_depends="linux-headers"
 
-use_flags="-udev services"
+use_flags="landlock -udev services"
 
 configure_args="
     --sbindir=/usr/bin
@@ -26,5 +26,9 @@ post_install() {
         bcopy "$FILESDIR/sv/." /etc/sv
         find "$DESTDIR/etc/sv" -type f \
             \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/dhcpcd" 0644 /etc/landlock.d
     fi
 }

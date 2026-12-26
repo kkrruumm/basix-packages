@@ -1,7 +1,7 @@
 pkg_name=cataclysm-dda
 # upstream tags with fucking O.I-1, no dashes in versions
 version=0.I.1
-revision=1
+revision=2
 _tag=0.I-1
 build_style=gnu-makefile
 short_desc="Post-apocalyptic turn-based survival roguelike"
@@ -14,7 +14,7 @@ wrk_src="Cataclysm-DDA-${_tag}"
 # the curses version is always built
 # tiles adds cataclysm-tiles
 # sound needs tiles
-use_flags="tiles sound nls"
+use_flags="tiles sound nls landlock"
 
 # zstd is vendored, zlib isn't
 depends="ncurses zlib
@@ -93,6 +93,13 @@ do_install() {
 
     if use nls; then
         bcopy lang/mo/* /usr/share/locale
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/cataclysm" 0644 /etc/landlock.d
+        if use tiles; then
+            bln cataclysm /etc/landlock.d/cataclysm-tiles
+        fi
     fi
 
     blicense LICENSE.txt

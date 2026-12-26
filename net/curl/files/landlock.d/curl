@@ -1,0 +1,29 @@
+# curl
+# keep in mind starting this from ~ means it can read and write to all of ~
+
+# -O, -o, and --remote-name-all save here, -d @file and -T read from here as well
+rw .
+
+# files passed in on their own like "-T file" or "--cacert file" or "-o /somewhere/file" only works
+# if that file exists already or its below one of the dirs in here
+argv rw
+
+ro ~/.curlrc
+ro ~/.config/curlrc
+ro ~/.config/.curlrc
+
+# only read with -n, these are passwords
+ro ~/.netrc
+
+# certificates and dns
+ro /etc/ssl
+ro /etc/resolv.conf
+ro /etc/hosts
+ro /etc/services
+
+rw /tmp
+rw /dev/null
+
+# asks for the password here if there's only a username
+rw /dev/tty
+scoped

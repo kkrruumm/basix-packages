@@ -1,0 +1,5 @@
+# scdoc
+# stdin to stout, doesnt really need jack diddly
+rw /dev/null
+nonet
+scoped

@@ -1,0 +1,13 @@
+# swaybg
+# the image is on the command line, sway does that too
+
+argv ro
+
+# the wayland socket
+rw /run/user
+unix /run/user
+
+rw /dev/shm
+rw /dev/null
+nonet
+scoped

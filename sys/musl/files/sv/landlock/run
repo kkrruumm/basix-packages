@@ -1,0 +1,10 @@
+#!/bin/sh
+# this prints everything landlock denies and should be caught by s6-log via LOG@
+# this needs audit=1 on the cmdline or there will be nothing to print
+cat /dev/kmsg | while IFS= read -r line; do
+    # 1423 is what was denied and 1424 is which program had the policy that did
+    # everything up to the first ; is metadata (priority, sequence number, timestamp)
+    case $line in
+        *"audit: type=142"[34]*) printf '%s\n' "${line#*;}" ;;
+    esac
+done

@@ -1,0 +1,21 @@
+# brogue
+# this is for the game itself, /usr/bin/brogue is a script that makes the directory first
+
+rw ~/.local/share/brogue
+
+# only for the graphical version: wayland, x11, gpu, and sound
+rw /run/user
+unix /run/user
+unix /tmp
+rw /dev/dri
+rw /dev/snd
+ro /sys
+ro /proc
+rw /dev/shm
+rw ~/.cache/mesa_shader_cache
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+nonet

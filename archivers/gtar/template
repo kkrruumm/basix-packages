@@ -1,6 +1,6 @@
 pkg_name=gtar
 version=1.35
-revision=2
+revision=3
 build_style=gnu-configure
 short_desc="GNU tar archiving utility"
 home_page="https://www.gnu.org/software/tar/"
@@ -9,7 +9,7 @@ dist_files="https://ftp.gnu.org/gnu/tar/tar-${version}.tar.xz"
 checksum="55e3853752c56a607ae5dbc9e9190fe5d3f7599b76bb80abe0edba36d712c36bb6"
 wrk_src="tar-$version"
 
-use_flags="static -tar_symlink"
+use_flags="static landlock -tar_symlink"
 
 # installed as gtar so it doesn't collide with busybox tar
 configure_args="--program-prefix=g"
@@ -26,5 +26,12 @@ post_install() {
     # symlink is gone
     if use tar_symlink; then
         bln /usr/bin/gtar /usr/bin/tar
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/gtar" 0644 /etc/landlock.d
+        if use tar_symlink; then
+            bln gtar /etc/landlock.d/tar
+        fi
     fi
 }

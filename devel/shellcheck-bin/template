@@ -2,7 +2,7 @@
 # this literal one package that needs it
 pkg_name=shellcheck-bin
 version=0.12.0
-revision=1
+revision=2
 build_style=custom
 short_desc="Static analysis tool for shell scripts"
 home_page="https://www.shellcheck.net"
@@ -13,7 +13,14 @@ wrk_src="shellcheck-v$version"
 
 no_strip=yes
 
+use_flags="landlock"
+
 do_install() {
     bbin shellcheck
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/shellcheck" 0644 /etc/landlock.d
+    fi
+
     blicense LICENSE.txt
 }

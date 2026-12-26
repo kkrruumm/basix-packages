@@ -1,0 +1,18 @@
+# exiftool
+# edits happen via a new file that goes next to the old one so changing something
+# needs access to the dir its in and not just one file
+# files in pwd can be edited, reading works anywhere
+#
+# keep in mind starting this from ~ means it can write to all of ~
+
+argv rw
+rw .
+
+# this is perl that gets executed
+ro ~/.ExifTool_config
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+nonet
+scoped

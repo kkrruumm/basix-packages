@@ -1,6 +1,6 @@
 pkg_name=cmus
 version=2.13.1
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Feature-rich ncurses-based music player"
 home_page="https://cmus.github.io/"
@@ -8,7 +8,7 @@ license="GPL-2.0-or-later"
 dist_files="https://github.com/cmus/cmus/archive/v${version}.tar.gz>cmus-${version}.tar.gz"
 checksum="0fcd96138a94010e3d029998aa3e60306ea8ad06cabc0c4c3fb60afbab018524"
 
-use_flags="alsa flac mad mpris opus vorbis"
+use_flags="alsa flac mad mpris opus vorbis landlock"
 
 depends="ncurses
  $(use_if alsa alsa-lib)
@@ -57,4 +57,10 @@ do_configure() {
         CONFIG_SUN=n \
         CONFIG_VTX=n \
         CONFIG_WAVPACK=n
+}
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/cmus" 0644 /etc/landlock.d
+    fi
 }

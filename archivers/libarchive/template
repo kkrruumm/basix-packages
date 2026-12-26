@@ -1,6 +1,6 @@
 pkg_name=libarchive
 version=3.8.11
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Library for reading and writing streaming archive formats"
 home_page="https://libarchive.org"
@@ -12,7 +12,7 @@ checksum="a28a6c5ec6a212a6f881396a10a6597d7e58edf8adc5919c7efa3400ba272456"
 #   under their bsd* names
 # acl: store and restore POSIX ACLs (bsdtar --acls, -p)
 # lz4: what it sounds like
-use_flags="acl lz4 bsdtar bsdcpio bsdcat bsdunzip -tar_symlink -cpio_symlink -unzip_symlink"
+use_flags="acl lz4 bsdtar bsdcpio bsdcat bsdunzip landlock -tar_symlink -cpio_symlink -unzip_symlink"
 
 depends="bzip2 expat libressl xz zlib zstd
  $(use_if acl acl)
@@ -45,6 +45,21 @@ post_install() {
     if use bsdunzip && use unzip_symlink; then
         bln bsdunzip /usr/bin/unzip
         bln bsdunzip.1 /usr/share/man/man1/unzip.1
+    fi
+
+    if use landlock; then
+        if use bsdtar; then
+            binstall "$FILESDIR/landlock.d/bsdtar" 0644 /etc/landlock.d
+        fi
+        if use bsdtar && use tar_symlink; then
+            bln bsdtar /etc/landlock.d/tar
+        fi
+        if use bsdunzip; then
+            binstall "$FILESDIR/landlock.d/bsdunzip" 0644 /etc/landlock.d
+        fi
+        if use bsdunzip && use unzip_symlink; then
+            bln bsdunzip /etc/landlock.d/unzip
+        fi
     fi
 
     blicense COPYING

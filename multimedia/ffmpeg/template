@@ -1,6 +1,6 @@
 pkg_name=ffmpeg
 version=9.1
-revision=2
+revision=3
 build_style=configure
 short_desc="Complete solution to record, convert and stream audio and video"
 home_page="https://ffmpeg.org/"
@@ -15,7 +15,7 @@ wrk_src="FFmpeg-n${version}"
 patch_args="-p0"
 
 # gpl is off because nothing enabled by default here is licensed with it
-use_flags="asm man vaapi vulkan dav1d ass webp text xml ssl alsa opus vorbis
+use_flags="asm man vaapi vulkan dav1d ass webp text xml ssl alsa opus vorbis landlock
  -gpl -x11 -static"
 
 depends="bzip2 zlib
@@ -83,6 +83,11 @@ configure_args="
     $(use_if xml --enable-libxml2 --disable-libxml2)"
 
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/ffmpeg" 0644 /etc/landlock.d
+        binstall "$FILESDIR/landlock.d/ffprobe" 0644 /etc/landlock.d
+    fi
+
     blicense COPYING.LGPLv2.1
     use gpl && blicense COPYING.GPLv2
     return 0

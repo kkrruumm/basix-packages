@@ -1,0 +1,18 @@
+# ffprobe
+# the same parsers as ffmpeg but it never writes anything
+
+argv ro
+
+# yt-dlp passes paths as file:/some/path which doesnt count as an existinf file so
+# wherever that saves stuff needs to be listed here too, same as ffmpeg
+ro .
+ro ~/Videos
+
+# certificates and dns
+ro /etc
+
+ro /dev/urandom
+rw /dev/null
+
+nonet # remove if you give it urls
+scoped

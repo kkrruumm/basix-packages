@@ -1,6 +1,6 @@
 pkg_name=nitro
 version=0.9
-revision=1
+revision=2
 build_style=custom
 short_desc="Tiny but flexible init system and process supervisor"
 home_page="https://github.com/leahneukirchen/nitro"
@@ -9,7 +9,7 @@ dist_files="https://github.com/leahneukirchen/nitro/archive/refs/tags/v${version
 checksum="e54aa7a8435c2350d7d3298764686b204cd78373ab2bd31829f35214af7d8e80"
 wrk_src="nitro-$version"
 
-use_flags="static -completions"
+use_flags="static landlock -completions"
 
 do_build() {
     # the makefile doesnt have an install target and hardcodes a bunch ofs tuff

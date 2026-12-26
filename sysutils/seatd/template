@@ -1,6 +1,6 @@
 pkg_name=seatd
 version=0.9.3
-revision=4
+revision=5
 build_style=meson
 short_desc="Minimal seat management daemon and libseat library"
 home_page="https://git.sr.ht/~kennylevinsen/seatd"
@@ -10,7 +10,7 @@ checksum="c1653dc2766e90c1fa606869f527085d939e13a84369bfad0f6762deeada152c04"
 wrk_src="seatd-$version"
 make_depends="meson pkgconf"
 
-use_flags="services"
+use_flags="services landlock"
 
 # logind is elogind or systemd, neither of which is here. builtin lets a
 # compositor take a seat without the daemon running, seatd is the normal path
@@ -27,5 +27,9 @@ post_install() {
         bcopy "$FILESDIR/sv/." /etc/sv
         find "$DESTDIR/etc/sv" -type f \
             \( -name run -o -name setup -o -name finish \) -exec chmod 0755 {} +
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/seatd" 0644 /etc/landlock.d
     fi
 }

@@ -1,0 +1,29 @@
+# senpai
+# senpai is written in golang so anything it starts gets this policy but not one of its own
+# that's xdg-open for links and password-cmd which may need more than this allows
+# (gpg would need ~/.gnupg)
+
+# the first run writes this, so either make that rw or create the config yourself
+ro ~/.config/senpai
+
+# the last open buffer, mkdir -p ~/.cache/senpai as it can't create this by itself
+rw ~/.cache/senpai
+
+# files for /upload have to be in here
+ro ~/Downloads
+
+# certificates and dns
+ro /etc
+
+# notifications, and a socket it makes
+rw /run/user
+unix /run/user
+
+# the session bus is in here if it was started with dbus-run-session
+unix /tmp
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

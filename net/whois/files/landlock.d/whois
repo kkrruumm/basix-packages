@@ -1,0 +1,7 @@
+# whois
+# talks to a server and prints stuff from it, not shit here it needs really
+
+# whois.conf, dns, services
+ro /etc
+rw /dev/null
+scoped

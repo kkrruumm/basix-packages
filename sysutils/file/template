@@ -1,6 +1,6 @@
 pkg_name=file
 version=5.48
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="File type identification utility"
 home_page="https://www.darwinsys.com/file/"
@@ -9,7 +9,7 @@ dist_files="https://astron.com/pub/file/file-${version}.tar.gz"
 checksum="9b75907db0d23cc8e123acd137c88da627ab98e001ed05960a2fd871a5abe4f2"
 wrk_src="file-${version}"
 
-use_flags="seccomp"
+use_flags="seccomp landlock"
 
 depends="zlib
  $(use_if seccomp libseccomp)"
@@ -21,5 +21,9 @@ configure_args="
     $(use_enable seccomp libseccomp)"
 
 post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/file" 0644 /etc/landlock.d
+    fi
+
     blicense COPYING
 }

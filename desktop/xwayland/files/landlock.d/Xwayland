@@ -1,0 +1,28 @@
+# Xwayland
+# started by the compositor, x11 programs talk to this directly
+
+# the file with -auth
+argv ro
+
+# compiled keymaps from xkbcomp
+rw /var/lib/xkb
+
+# sockets and lock files and the wayland socket
+rw /tmp
+rw /run/user
+unix /run/user
+
+# gpu
+rw /dev/dri
+ro /sys
+ro /proc
+ro ~/.drirc
+rw ~/.cache/mesa_shader_cache
+
+ro /etc
+rw /dev/shm
+rw /dev/udmabuf
+ro /dev/urandom
+rw /dev/null
+nonet
+scoped

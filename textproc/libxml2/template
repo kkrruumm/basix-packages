@@ -1,6 +1,6 @@
 pkg_name=libxml2
 version=2.13.9
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Library providing XML and HTML support"
 home_page="https://gitlab.gnome.org/GNOME/libxml2"
@@ -11,6 +11,8 @@ depends="ncurses xz zlib"
 make_depends="ncurses pkgconf python xz zlib"
 patch_args="-p2"
 
+use_flags="landlock"
+
 configure_args="
     --with-threads
     --with-history=no
@@ -18,3 +20,9 @@ configure_args="
     --without-python
     --with-legacy
     --enable-static"
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/xmllint" 0644 /etc/landlock.d
+    fi
+}

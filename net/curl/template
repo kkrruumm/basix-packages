@@ -1,6 +1,6 @@
 pkg_name=curl
 version=8.24.0
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Command line URL transfer tool"
 home_page="https://curl.se"
@@ -11,7 +11,7 @@ checksum="0d6679358071f674f99f9543bfafc4c7426a01c76596b9c54c576c90ebd43b08"
 # man: generate the curl(1)/libcurl(3) manpages from md sources, needs perl
 # manual: built in `curl --manual`, generated from the same sources as ^
 #         so needs man as well
-use_flags="man -manual -completions ipv6 ssl -ldap -ares -psl -idn -brotli -zstd static"
+use_flags="man landlock -manual -completions ipv6 ssl -ldap -ares -psl -idn -brotli -zstd static"
 
 depends="zlib
  $(use_if ssl libressl)
@@ -63,4 +63,10 @@ pre_configure() {
     # library intact and force -all-static for the command only
     # https://github.com/curl/curl/issues/7475
     use static && bsed 's/\(curl_LDADD =\)/\1 -all-static/' src/Makefile.in
+}
+
+post_install() {
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/curl" 0644 /etc/landlock.d
+    fi
 }

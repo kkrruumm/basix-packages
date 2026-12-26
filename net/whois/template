@@ -1,6 +1,6 @@
 pkg_name=whois
 version=5.6.6
-revision=1
+revision=2
 build_style=gnu-makefile
 short_desc="Improved whois client"
 home_page="https://www.linux.it/~md/software"
@@ -9,7 +9,7 @@ dist_files="https://deb.debian.org/debian/pool/main/w/whois/whois_${version}.tar
 checksum="2f5b02d07474df893ee780838299446ffc9a041fc32a9272e7b4826de2b21b26"
 
 # idn: convert internationalized domains to punycode, needs libidn2
-use_flags="man -completions -idn"
+use_flags="man landlock -completions -idn"
 
 depends="$(use_if idn libidn2)"
 make_depends="perl $(use_if idn "libidn2 pkgconf")"
@@ -25,5 +25,9 @@ post_install() {
 
     if use completions; then
         bcompletion whois.bash bash
+    fi
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/whois" 0644 /etc/landlock.d
     fi
 }

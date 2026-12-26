@@ -1,0 +1,49 @@
+diff --git a/src/process/execve.c b/src/process/execve.c
+--- a/src/process/execve.c
++++ b/src/process/execve.c
+@@ -1,8 +1,18 @@
+ #include <unistd.h>
+ #include "syscall.h"
+ 
++/* landlock_exec.c */
++hidden int __landlock_exec(const char *, char *const *, char *const *);
++
+ int execve(const char *path, char *const argv[], char *const envp[])
+ {
+ 	/* do we need to use environ if envp is null? */
++
++	/* this will restrict the process if there's a policy for it in path, which
++	 * the program will then inherit; if that fails then the program shouldnt
++	 * be allowed to run */
++	int r = __landlock_exec(path, argv, envp);
++	if (r) return __syscall_ret(r);
++
+ 	return syscall(SYS_execve, path, argv, envp);
+ }
+diff --git a/src/process/fexecve.c b/src/process/fexecve.c
+--- a/src/process/fexecve.c
++++ b/src/process/fexecve.c
+@@ -6,8 +6,8 @@
+ 
+ int fexecve(int fd, char *const argv[], char *const envp[])
+ {
+-	int r = __syscall(SYS_execveat, fd, "", argv, envp, AT_EMPTY_PATH);
+-	if (r != -ENOSYS) return __syscall_ret(r);
++	/* upstream will try to SYS_execveat first which would skip the landlock
++	 * check in execve, this needs proc to be mounted */
+ 	char buf[15 + 3*sizeof(int)];
+ 	__procfdname(buf, fd);
+ 	execve(buf, argv, envp);
+diff --git a/src/process/posix_spawn.c b/src/process/posix_spawn.c
+--- a/src/process/posix_spawn.c
++++ b/src/process/posix_spawn.c
+@@ -172,7 +172,8 @@ int posix_spawn(pid_t *restrict res, const char *restrict path,
+ 	char *const argv[restrict], char *const envp[restrict])
+ {
+ 	pid_t pid;
+-	char stack[1024+PATH_MAX];
++	/* upstream has a single PATH_MAX, the other one is for landlock_exec.c */
++	char stack[1024+2*PATH_MAX];
+ 	int ec=0, cs;
+ 	struct args args;
+ 

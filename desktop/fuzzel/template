@@ -1,12 +1,12 @@
 pkg_name=fuzzel
-version=1.15.0
+version=1.15.1
 revision=1
 build_style=meson
 short_desc="App launcher and fuzzy finder for Wayland"
 home_page="https://codeberg.org/dnkl/fuzzel"
 license="MIT"
 dist_files="https://codeberg.org/dnkl/fuzzel/archive/${version}.tar.gz>fuzzel-${version}.tar.gz"
-checksum="6676b8e052044e994f8bbb5f68e45626d379a54518c671b07c557b61199017ef"
+checksum="7b4d07f39a3109999ebb7176ff9392bd33fc487f8e65add3367a65431b5bb42b"
 wrk_src="fuzzel"
 
 use_flags="man png svg cairo"

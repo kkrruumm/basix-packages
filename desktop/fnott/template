@@ -1,12 +1,12 @@
 pkg_name=fnott
-version=1.8.0
-revision=2
+version=1.9.0
+revision=1
 build_style=meson
 short_desc="Keyboard driven and lightweight Wayland notification daemon"
 home_page="https://codeberg.org/dnkl/fnott"
 license="MIT"
 dist_files="https://codeberg.org/dnkl/fnott/archive/${version}.tar.gz>fnott-${version}.tar.gz"
-checksum=""9ba4f3786440c413be8812150aa871fbc4aa713806a1c067dd8138ca3971bfbe
+checksum="4139d7f072577672c92cafdb50707e29270700169d6de5a580411cc2bb800690"
 wrk_src="fnott"
 
 use_flags="man landlock -doc -completions"

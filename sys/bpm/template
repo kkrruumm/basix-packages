@@ -1,6 +1,6 @@
 pkg_name=bpm
 version=0.13
-revision=1
+revision=2
 build_style=custom
 short_desc="basix package manager"
 home_page="https://github.com/kkrruumm/bpm"
@@ -8,7 +8,7 @@ license="BSD-3-Clause"
 dist_files="https://github.com/kkrruumm/bpm/archive/refs/tags/${version}.tar.gz"
 checksum="49135bdf0a1e4f2345f85e91bda829d8913c6a7cbb1ca7ac5639d42314f4f6dc"
 
-depends="b3sum curl git libressl mldsa-cli"
+depends="b3sum curl git libressl mldsa-cli basix-keys"
 
 do_build() { :; }
 

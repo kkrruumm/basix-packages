@@ -1,0 +1,11 @@
+pkg_name=basix-keys
+version=1
+revision=1
+build_style=custom
+short_desc="Public signing keys for the Basix repositories"
+
+do_install() {
+    for k in "$FILESDIR"/*.pub; do
+        binstall "$k" 0644 /etc/bpm/keys
+    done
+}

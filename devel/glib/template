@@ -1,12 +1,12 @@
 pkg_name=glib
-version=2.91.0
+version=2.91.1
 revision=1
 build_style=meson
 short_desc="GNU library of C routines"
 home_page="https://gitlab.gnome.org/GNOME/glib"
 license="LGPL-2.1-or-later"
 dist_files="https://download.gnome.org/sources/glib/${version%.*}/glib-${version}.tar.xz"
-checksum="b64ebcae7285f36e29f5516ba70acb8a7fe55535396604e2d79eb5ed88c25a9c"
+checksum="f052983ba8c24ac7f65eb6a1c6ffb381af9bc1b92c6ae08ea4ea25969cbfb90c"
 depends="libelf libffi pcre2 util-linux zlib"
 make_depends="bison flex libelf libffi meson pcre2 pkgconf python util-linux zlib python-docutils"
 

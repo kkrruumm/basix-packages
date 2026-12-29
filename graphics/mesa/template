@@ -1,12 +1,12 @@
 pkg_name=mesa
-version=26.3.2
-revision=3
+version=26.3.3
+revision=1
 build_style=meson
 short_desc="Open source implementation of the OpenGL and Vulkan specifications"
 home_page="https://www.mesa3d.org"
 license="MIT"
 dist_files="https://mesa3d.org/archive/mesa-${version}.tar.xz"
-checksum="c40dae6b66751894039cdebba689667a09593fe78e3ef3d3f66818b2cbd9a2ae"
+checksum="08607a2f69149461753699de38b518b7affad554d6de1955c548950c7ba04346"
 use_flags="amdgpu intel -nouveau -rusticl vulkan x11"
 
 depends="expat libdisplay-info libdrm libelf libudev-zero llvm wayland zlib zstd

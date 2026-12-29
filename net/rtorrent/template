@@ -1,12 +1,12 @@
 pkg_name=rtorrent
-version=0.16.29
-revision=2
+version=0.16.33
+revision=1
 build_style=gnu-configure
 short_desc="Ncurses BitTorrent client based on libtorrent"
 home_page="https://github.com/rakshasa/rtorrent"
 license="GPL-2.0-or-later"
 dist_files="https://github.com/rakshasa/rtorrent/releases/download/v${version}/rtorrent-${version}.tar.gz"
-checksum="6f628bb706568ac0efde649425695d9952542efd2d26e0cd017867225aab207a"
+checksum="d3f9604c723f8f06ac461756e0eb08ff880e813449414aa3832f0bae06ff940d"
 
 # ncurses: the curses UI, without this rtorrent is daemon-only
 #   and driven over xmlrpc

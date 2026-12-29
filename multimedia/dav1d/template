@@ -1,5 +1,5 @@
 pkg_name=dav1d
-version=1.5.5
+version=1.6.0
 revision=1
 build_style=meson
 short_desc="Small and fast AV1 decoder"
@@ -7,7 +7,7 @@ home_page="https://code.videolan.org/videolan/dav1d"
 license="BSD-2-Clause"
 # normal upstream is videolan.org, this is their mirror
 dist_files="https://github.com/videolan/dav1d/archive/refs/tags/${version}.tar.gz>dav1d-${version}.tar.gz"
-checksum="b2e28371c330ea71746493f95f9fbe4cbe1b59daf9de63620ec4f3f22f9644ed"
+checksum="757edd38e6b967059d4edd2649ef040c4ec2d814901fdf64c62e94b3548fb710"
 
 use_flags="asm tools"
 

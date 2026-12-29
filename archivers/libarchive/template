@@ -1,12 +1,12 @@
 pkg_name=libarchive
-version=3.8.11
-revision=2
+version=3.8.12
+revision=1
 build_style=gnu-configure
 short_desc="Library for reading and writing streaming archive formats"
 home_page="https://libarchive.org"
 license="BSD-2-Clause"
 dist_files="https://github.com/libarchive/libarchive/releases/download/v${version}/libarchive-${version}.tar.xz"
-checksum="a28a6c5ec6a212a6f881396a10a6597d7e58edf8adc5919c7efa3400ba272456"
+checksum="99539f09c5ca26c4d43b7ed7b63099f4461abaec049389665a077dbad5745838"
 
 # bsdtar/bsdcpio/bsdcat/bsdunzip: the command line frontends, always installed
 #   under their bsd* names

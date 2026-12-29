@@ -1,13 +1,13 @@
 # remember to bump both this and rtorrent at the same time
 pkg_name=libtorrent
-version=0.16.29
+version=0.16.33
 revision=1
 build_style=gnu-configure
 short_desc="BitTorrent library written in C++, used by rtorrent"
 home_page="https://github.com/rakshasa/libtorrent"
 license="GPL-2.0-or-later"
 dist_files="https://github.com/rakshasa/libtorrent/archive/refs/tags/v${version}.tar.gz>libtorrent-${version}.tar.gz"
-checksum="a9244d5c8b6f4224162e27dd6968c43accd265ebc5e4d9f2d77a9d7f003feec4"
+checksum="02cf5e6f7c2a520eda376952a985ddb4a1abc880f504b1ad5ea11f6e2fd14ea6"
 
 depends="curl libressl zlib"
 make_depends="autoconf automake curl libressl libtool pkgconf zlib"

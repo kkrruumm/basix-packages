@@ -1,12 +1,12 @@
 pkg_name=labwc
-version=0.20.3
+version=0.20.4
 revision=1
 build_style=meson
 short_desc="Window-stacking Wayland compositor"
 home_page="https://labwc.github.io"
 license="GPL-2.0-only"
 dist_files="https://github.com/labwc/labwc/archive/refs/tags/${version}.tar.gz>labwc-${version}.tar.gz"
-checksum="8bc99dec4a623974f38e946b45c0d0233302c393d7d22a1939050fb985f50e7a"
+checksum="1e9704a188ca263ee7b9a3b01aa5efdde4f3254258d73bb9ebbdd110a209a80a"
 wrk_src="labwc-$version"
 
 use_flags="icon labnag man -nls"

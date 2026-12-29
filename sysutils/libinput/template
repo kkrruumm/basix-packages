@@ -1,12 +1,12 @@
 pkg_name=libinput
-version=1.33.0
+version=1.33.1
 revision=1
 build_style=meson
 short_desc="Input device library for Wayland and X"
 home_page="https://gitlab.freedesktop.org/libinput/libinput"
 license="MIT"
 dist_files="https://gitlab.freedesktop.org/libinput/libinput/-/archive/${version}/libinput-${version}.tar.gz"
-checksum="d83e403b163c48d179a63f1a77dcf5adbb0f315fb276bee4e44bc3d3e49d3ea7"
+checksum="c028a8d36f25f08428f7c46aa2fb137f4974e51160f96da79a090e4567a52bfa"
 depends="libevdev libudev-zero mtdev"
 make_depends="libevdev libudev-zero meson mtdev pkgconf python"
 

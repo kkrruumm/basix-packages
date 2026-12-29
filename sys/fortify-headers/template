@@ -1,12 +1,12 @@
 pkg_name=fortify-headers
-version=3.0.3
+version=3.0.4
 revision=1
 build_style=custom
 short_desc="Standalone _FORTIFY_SOURCE implementation for musl"
 home_page="https://github.com/jvoisin/fortify-headers"
 license="0BSD"
 dist_files="https://github.com/jvoisin/fortify-headers/archive/refs/tags/${version}.tar.gz>fortify-headers-${version}.tar.gz"
-checksum="da2b1190c431c88147f098b1ef529e15837e83b02b6525057010387ee961bdf5"
+checksum="9f9a2994b12f1a35311326ba3b4c3a4c45621cb03cd5f60d85f979956044f3e1"
 
 do_install() {
     bcopy include/. /usr/include/fortify

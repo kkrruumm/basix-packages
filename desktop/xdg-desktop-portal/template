@@ -1,12 +1,12 @@
 pkg_name=xdg-desktop-portal
-version=1.22.1
+version=1.22.2
 revision=1
 build_style=meson
 short_desc="Desktop integration portals for sandboxed applications"
 home_page="https://github.com/flatpak/xdg-desktop-portal"
 license="LGPL-2.1-or-later"
 dist_files="https://github.com/flatpak/xdg-desktop-portal/releases/download/${version}/xdg-desktop-portal-${version}.tar.xz"
-checksum="bd5b14f049c7d4e73aea025b3ec5691602123125a396b03a6b0aea7d971e88a4"
+checksum="9d3f6e01b3895f6ef6e416e1959b2dce49a4c428544a191dc8ac3f0eea8537ca"
 
 use_flags="man"
 

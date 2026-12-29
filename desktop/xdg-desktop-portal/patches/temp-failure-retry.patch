@@ -1,0 +1,20 @@
+--- a/document-portal/document-portal-fuse.c
++++ b/document-portal/document-portal-fuse.c
+@@ -36,6 +36,17 @@
+ #include <sys/resource.h>
+ #include <sys/time.h>
+ #include <sys/types.h>
++#include <unistd.h>
++
++/* glibc extension, not provided by musl */
++#ifndef TEMP_FAILURE_RETRY
++#define TEMP_FAILURE_RETRY(expression) \
++  (__extension__ \
++    ({ long int __result; \
++       do __result = (long int) (expression); \
++       while (__result == -1L && errno == EINTR); \
++       __result; }))
++#endif
+ 
+ #define FUSE_USE_VERSION 35
+ #include <fuse_lowlevel.h>

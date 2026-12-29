@@ -1,12 +1,12 @@
 pkg_name=sox
-version=14.9.0.1
-revision=2
+version=14.9.0.2
+revision=1
 build_style=gnu-configure
 short_desc="Sound eXchange, the Swiss Army knife of audio manipulation (sox_ng fork)"
 home_page="https://codeberg.org/sox_ng/sox_ng"
 license="GPL-2.0-only"
 dist_files="https://codeberg.org/sox_ng/sox_ng/releases/download/sox_ng-${version}/sox_ng-${version}.tar.gz"
-checksum="45f3ddc47a149d354c7b142322f0d0b51649b68debd0e7b1f088fe825ece1646"
+checksum="6318053a9ab7ac66dc5a5a36c1a6993cad5604091e8c21203b5564761c91c4ac"
 wrk_src="sox_ng-${version}"
 
 # lame, twolame, libid3tag, libsndfile, wavpack, libao, sndio, pulseaudio,

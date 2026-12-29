@@ -1,0 +1,127 @@
+--- a/crypto/cipher-nettle.c.inc
++++ b/crypto/cipher-nettle.c.inc
+@@ -28,6 +28,14 @@
+ #include <nettle/ctr.h>
+ #include <nettle/xts.h>
+ #include <nettle/gcm.h>
++#include <nettle/version.h>
++
++/* nettle 4.0 dropped the length argument from all *_digest functions */
++#if NETTLE_VERSION_MAJOR >= 4
++#define QCRYPTO_NETTLE_DIGEST_HAS_LEN 0
++#else
++#define QCRYPTO_NETTLE_DIGEST_HAS_LEN 1
++#endif
+ #ifdef CONFIG_CRYPTO_SM4
+ #include <nettle/sm4.h>
+ #endif
+@@ -477,8 +485,21 @@
+ {
+     QCryptoNettleAESGCM *ctx = container_of(cipher, QCryptoNettleAESGCM, base);
+ 
++#if QCRYPTO_NETTLE_DIGEST_HAS_LEN
+     gcm_digest(&ctx->gcm_ctx, &ctx->gcm_key, &ctx->cipher, ctx->encrypt,
+                len, tag);
++#else
++    uint8_t full[GCM_DIGEST_SIZE];
++
++    if (len > GCM_DIGEST_SIZE) {
++        error_setg(errp, "GCM tag length %zu exceeds %d",
++                   len, GCM_DIGEST_SIZE);
++        return -1;
++    }
++    gcm_digest(&ctx->gcm_ctx, &ctx->gcm_key, &ctx->cipher, ctx->encrypt,
++               full);
++    memcpy(tag, full, len);
++#endif
+     return 0;
+ }
+ 
+--- a/crypto/hash-nettle.c
++++ b/crypto/hash-nettle.c
+@@ -27,6 +27,14 @@
+ #include <nettle/sha1.h>
+ #include <nettle/sha2.h>
+ #include <nettle/ripemd160.h>
++#include <nettle/version.h>
++
++/* nettle 4.0 dropped the length argument from all *_digest functions */
++#if NETTLE_VERSION_MAJOR >= 4
++#define QCRYPTO_NETTLE_DIGEST_HAS_LEN 0
++#else
++#define QCRYPTO_NETTLE_DIGEST_HAS_LEN 1
++#endif
+ #ifdef CONFIG_CRYPTO_SM3
+ #include <nettle/sm3.h>
+ #endif
+@@ -35,9 +43,14 @@
+ typedef void (*qcrypto_nettle_write)(void *ctx,
+                                      size_t len,
+                                      const uint8_t *buf);
++#if QCRYPTO_NETTLE_DIGEST_HAS_LEN
+ typedef void (*qcrypto_nettle_result)(void *ctx,
+                                       size_t len,
+                                       uint8_t *buf);
++#else
++typedef void (*qcrypto_nettle_result)(void *ctx,
++                                      uint8_t *buf);
++#endif
+ 
+ union qcrypto_hash_ctx {
+     struct md5_ctx md5;
+@@ -177,7 +190,11 @@
+         return -1;
+     }
+ 
++#if QCRYPTO_NETTLE_DIGEST_HAS_LEN
+     qcrypto_hash_alg_map[hash->alg].result(ctx, *result_len, *result);
++#else
++    qcrypto_hash_alg_map[hash->alg].result(ctx, *result);
++#endif
+ 
+     return 0;
+ }
+--- a/crypto/hmac-nettle.c
++++ b/crypto/hmac-nettle.c
+@@ -17,6 +17,14 @@
+ #include "crypto/hmac.h"
+ #include "hmacpriv.h"
+ #include <nettle/hmac.h>
++#include <nettle/version.h>
++
++/* nettle 4.0 dropped the length argument from all *_digest functions */
++#if NETTLE_VERSION_MAJOR >= 4
++#define QCRYPTO_NETTLE_DIGEST_HAS_LEN 0
++#else
++#define QCRYPTO_NETTLE_DIGEST_HAS_LEN 1
++#endif
+ 
+ typedef void (*qcrypto_nettle_hmac_setkey)(void *ctx,
+                                            size_t key_length,
+@@ -26,9 +34,14 @@
+                                            size_t length,
+                                            const uint8_t *data);
+ 
++#if QCRYPTO_NETTLE_DIGEST_HAS_LEN
+ typedef void (*qcrypto_nettle_hmac_digest)(void *ctx,
+                                            size_t length,
+                                            uint8_t *digest);
++#else
++typedef void (*qcrypto_nettle_hmac_digest)(void *ctx,
++                                           uint8_t *digest);
++#endif
+ 
+ typedef struct QCryptoHmacNettle QCryptoHmacNettle;
+ struct QCryptoHmacNettle {
+@@ -176,7 +189,11 @@
+         return -1;
+     }
+ 
++#if QCRYPTO_NETTLE_DIGEST_HAS_LEN
+     qcrypto_hmac_alg_map[hmac->alg].digest(&ctx->u, *resultlen, *result);
++#else
++    qcrypto_hmac_alg_map[hmac->alg].digest(&ctx->u, *result);
++#endif
+ 
+     return 0;
+ }

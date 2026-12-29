@@ -1,11 +1,11 @@
 pkg_name=vulkan-headers
-version=1.4.371
+version=1.4.372
 revision=1
 build_style=cmake
 short_desc="Vulkan API header files and registry"
 home_page="https://github.com/KhronosGroup/Vulkan-Headers"
 license="Apache-2.0"
 dist_files="https://github.com/khronosgroup/vulkan-headers/archive/refs/tags/v${version}.tar.gz>vulkan-headers-${version}.tar.gz"
-checksum="d4c3ac3d6170991b5419f7da292a9b1dc39c39845fb0201e1ec1c10d4dce2d68"
+checksum="94c169b636d51dda31cd0ac0f3f80b7b07a0bac1b11375fe209655a77e373507"
 wrk_src="Vulkan-Headers-$version"
 make_depends="cmake"

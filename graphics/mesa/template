@@ -1,6 +1,6 @@
 pkg_name=mesa
 version=26.3.3
-revision=1
+revision=2
 build_style=meson
 short_desc="Open source implementation of the OpenGL and Vulkan specifications"
 home_page="https://www.mesa3d.org"
@@ -29,7 +29,7 @@ configure_args="
     -Degl=enabled
     -Dgbm=enabled
     -Dopengl=true
-    -Dgles1=disabled
+    -Dgles1=enabled
     -Dgles2=enabled
     -Dllvm=enabled
     -Dshared-llvm=enabled

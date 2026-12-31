@@ -1,0 +1,66 @@
+# librewolf wants at minimum the version it bundles, look at security/nss/lib/nss/nss.h
+# in its source before holding this back
+pkg_name=nss
+version=3.135
+revision=1
+build_style=custom
+short_desc="Mozilla Network Security Services"
+home_page="https://firefox-source-docs.mozilla.org/security/nss"
+license="MPL-2.0"
+dist_files="https://ftp.mozilla.org/pub/security/nss/releases/NSS_$(echo "$version" | tr . _)_RTM/src/nss-${version}.tar.gz"
+checksum="4c8b6f653acc7ded44250f1ae254a9e123a86cc7a0b735ba44ec0ed7a6641baa"
+
+# tools: certutil, pk12util, modutil, etc
+use_flags="tools"
+
+depends="nspr sqlite zlib"
+make_depends="linux-headers nspr perl pkgconf sqlite zlib"
+
+# nss has a gyp build as well but the makefiles dont need it to be packaged, void does this as well
+do_build() {
+    unset MAKEFLAGS
+    export BUILD_OPT=1 USE_64=1 NS_USE_GCC=1 NSDISTMODE=copy \
+        NSS_USE_SYSTEM_SQLITE=1 USE_SYSTEM_ZLIB=1 ZLIB_LIBS=-lz \
+        NSS_ENABLE_WERROR=0 NSS_DISABLE_GTESTS=1 \
+        NSPR_INCLUDE_DIR=/usr/include/nspr NSPR_LIB_DIR=/usr/lib \
+        XCFLAGS="$CFLAGS"
+
+    $make_cmd $make_jobs -C nss CC="$CC" CCC="$CXX" all
+}
+
+do_install() {
+    _obj=$(echo dist/*.OBJ)
+    [ -d "$_obj" ] || die "nss: expected one object directory, got: $_obj"
+
+    for _l in freebl3 freeblpriv3 nss3 nssckbi nssutil3 smime3 softokn3 ssl3; do
+        binstall "$_obj/lib/lib$_l.so" 0755 /usr/lib
+    done
+
+    # this isnt used by librewolf and isnt built by default anymore
+    for _l in nssdbm3 nsssysinit; do
+        if [ -f "$_obj/lib/lib$_l.so" ]; then
+            binstall "$_obj/lib/lib$_l.so" 0755 /usr/lib
+        fi
+    done
+
+    if use tools; then
+        for _b in certutil cmsutil crlutil modutil pk12util shlibsign signver ssltap; do
+            bbin "$_obj/bin/$_b"
+        done
+    fi
+
+    for _h in dist/public/nss/*.h; do
+        binstall "$_h" 0644 /usr/include/nss
+    done
+
+    sed -e "s|%prefix%|/usr|" \
+        -e "s|%exec_prefix%|/usr|" \
+        -e "s|%libdir%|/usr/lib|" \
+        -e "s|%includedir%|/usr/include/nss|" \
+        -e "s|%NSPR_VERSION%|$(pkg-config --modversion nspr)|" \
+        -e "s|%NSS_VERSION%|$version|" \
+        nss/pkg/pkg-config/nss.pc.in > nss.pc
+    bpkgconfig nss.pc
+
+    blicense nss/COPYING
+}

@@ -1,0 +1,22 @@
+# icu soname changes with every major version, revbump whatever links this
+pkg_name=icu
+version=78.3
+revision=1
+build_style=gnu-configure
+short_desc="International Components for Unicode"
+home_page="https://icu.unicode.org"
+license="Unicode-3.0"
+dist_files="https://github.com/unicode-org/icu/releases/download/release-${version}/icu4c-${version}-sources.tgz"
+checksum="5657d84c78549f198f1335ec9d2f1de2b0ac2771fe081cbf00016370872c13f3"
+wrk_src="icu/source"
+
+# the full locale data is prebuilt and shipped via the tarball and lands in libicudata
+# so python isn't required here
+configure_args="
+    --disable-samples
+    --disable-tests
+    --disable-static"
+
+post_install() {
+    blicense ../LICENSE
+}

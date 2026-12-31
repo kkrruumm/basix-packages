@@ -1,0 +1,12 @@
+this will otherwise only build without x11 when something else in the same unified file
+just happens to include this, found via --enable-default-toolkit=cairo-gtk3-wayland-only
+--- a/widget/gtk/BufferSurface.cpp
++++ b/widget/gtk/BufferSurface.cpp
+@@ -18,6 +18,7 @@
+ #include "GLContextProvider.h"
+ #include "ScopedGLHelpers.h"
+ #include "mozilla/widget/DMABufDevice.h"
++#include "mozilla/WidgetUtilsGtk.h"
+ 
+ using namespace mozilla;
+ using namespace mozilla::widget;

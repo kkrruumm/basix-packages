@@ -1,0 +1,47 @@
+# lts releases ONLY, even major versions
+# other releases are dropped after a few months, this is really just here for librewolf
+# and librewolf only needs this at build time to run a few scripts
+pkg_name=nodejs
+version=26.15.1
+revision=1
+build_style=custom
+short_desc="JavaScript runtime built on V8"
+home_page="https://nodejs.org"
+license="MIT"
+dist_files="https://nodejs.org/dist/v${version}/node-v${version}.tar.xz"
+checksum="c29c10ab2d4b6f2597b804902e3a4b6442a512b2080faaddda7c558a4bb296ca"
+wrk_src="node-v$version"
+
+# npm: the bundled npm and npx
+# temporal: the temporal api in v8, this is rustslop so be warned
+use_flags="-npm -temporal"
+
+depends="brotli libffi zlib zstd"
+make_depends="brotli libffi linux-headers pkgconf python zlib zstd
+ $(use_if temporal rust)"
+
+# openssl is bundled here, node doesnt support libressl in true slop fashion
+# sqlite is because it wants the session extension which our sqlite package doesnt enable
+# icu is because v8 is picky about versions, this is so we dont have to rebuild node when icu is
+do_configure() {
+    python3 configure.py \
+        --prefix=/usr \
+        --shared-brotli \
+        --shared-ffi \
+        --shared-zlib \
+        --shared-zstd \
+        --with-intl=full-icu \
+        --without-lief \
+        $(use_if npm "" --without-npm) \
+        $(use_if temporal --v8-enable-temporal-support --v8-disable-temporal-support)
+}
+
+do_build() {
+    $make_cmd $make_jobs
+}
+
+do_install() {
+    # make install checks if everything is built again first
+    python3 tools/install.py install --dest-dir "$DESTDIR" --prefix /usr
+    blicense LICENSE
+}

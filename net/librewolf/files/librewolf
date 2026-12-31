@@ -1,0 +1,15 @@
+#!/bin/sh
+# when landlocked librewolf cant do this itself
+# basic launcher
+
+if [ ! -d "$HOME/.librewolf" ] && [ ! -d "$HOME/.config/librewolf" ]; then
+    mkdir -p "$HOME/.config" || :
+    mkdir -m 700 "$HOME/.librewolf" "$HOME/.config/librewolf" || :
+fi
+
+mkdir -p "$HOME/.cache/librewolf" "$HOME/.cache/mesa_shader_cache" \
+    "$HOME/.cache/fontconfig" "$HOME/Downloads" || :
+
+export MOZ_APP_LAUNCHER=/usr/bin/librewolf
+
+exec /usr/lib/librewolf/librewolf-bin "$@"

@@ -1,0 +1,43 @@
+pkg_name=libvpx
+version=1.17.0
+revision=1
+build_style=configure
+short_desc="VP8 and VP9 codec library"
+home_page="https://www.webmproject.org"
+license="BSD-3-Clause"
+dist_files="https://github.com/webmproject/libvpx/archive/refs/tags/v${version}.tar.gz>libvpx-${version}.tar.gz"
+checksum="f74d58dcdd573445571021c3ecf9ed454c9e2837d897f353cec311c017dea6df"
+
+# tools: vpxenc and vpxdec
+use_flags="-tools"
+
+make_depends="nasm perl"
+
+configure_args="
+    --as=nasm
+    --enable-shared
+    --disable-static
+    --enable-pic
+    --enable-vp8
+    --enable-vp9
+    --enable-vp9-highbitdepth
+    --enable-vp9-temporal-denoising
+    --enable-postproc
+    --enable-vp9-postproc
+    --enable-runtime-cpu-detect
+    --disable-install-srcs
+    --disable-install-docs
+    --disable-docs
+    --disable-unit-tests
+    --disable-debug-libs
+    $(use_if tools "--enable-examples --enable-tools --enable-install-bins" "--disable-examples --disable-tools --disable-install-bins")"
+
+pre_configure() {
+    # this runs diff --version to see if diff exists (what the actual fuck is wrong with you)
+    # busybox diff doesnt have --version
+    bsed 's/^if ! diff --version/if ! command -v diff/' configure
+}
+
+post_install() {
+    blicense LICENSE
+}

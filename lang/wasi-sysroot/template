@@ -1,0 +1,144 @@
+# everything clang needs to target wasm32-wasi: compiler-rt builtins, wasi-libc, and
+# libc++
+#
+# librewolf runs some of its libraries through this (rlbox)
+#
+# the version needs to match the clang package so bump this with that
+# _wasi_libc is a tag from https://github.com/WebAssembly/wasi-libc, use the one from the
+# wasi-sdk release that ships the same llvm
+#
+# thank you alpine for the reference
+pkg_name=wasi-sysroot
+version=21.1.8
+revision=2
+build_style=custom
+short_desc="WASI sysroot for clang with wasi-libc and libc++"
+home_page="https://github.com/WebAssembly/wasi-sdk"
+license="Apache-2.0 WITH LLVM-exception AND MIT AND BSD-2-Clause"
+_wasi_libc=wasi-sdk-29
+dist_files="https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-${version}.tar.gz>llvm-${version}.tar.gz
+ https://github.com/WebAssembly/wasi-libc/archive/refs/tags/${_wasi_libc}.tar.gz>wasi-libc-${_wasi_libc}.tar.gz"
+checksum="1f31353d644097c18a13ffc0a5d5ec5ba8d5926c836e27101cd749beeff246a9 a59d5591a8db59aa8aa9e3cc0b0fc091983be515f4d3322c8792836f87c32971"
+wrk_src="llvm-project-llvmorg-$version"
+
+depends="clang lld"
+make_depends="clang cmake lld llvm python"
+use_depends="llvm:webassembly"
+
+no_strip=yes
+
+# clang calls it wasm32-wasip1 and 22.1 or newer prefers that name
+_target=wasm32-wasi
+
+do_build() {
+    # these do nothing for this
+    unset CFLAGS CXXFLAGS LDFLAGS
+
+    _top=$PWD
+    _libc=$build_dir/wasi-libc-$_wasi_libc
+    _sysroot=$_libc/sysroot
+    _wasm="-DCMAKE_SYSTEM_NAME=WASI
+        -DCMAKE_SYSTEM_VERSION=1
+        -DCMAKE_SYSTEM_PROCESSOR=wasm32
+        -DCMAKE_BUILD_TYPE=MinSizeRel
+        -DCMAKE_C_COMPILER=clang
+        -DCMAKE_CXX_COMPILER=clang++
+        -DCMAKE_AR=/usr/bin/llvm-ar
+        -DCMAKE_RANLIB=/usr/bin/llvm-ranlib
+        -DCMAKE_C_COMPILER_TARGET=$_target
+        -DCMAKE_CXX_COMPILER_TARGET=$_target
+        -DCMAKE_ASM_COMPILER_TARGET=$_target
+        -DCMAKE_C_COMPILER_WORKS=ON
+        -DCMAKE_CXX_COMPILER_WORKS=ON
+        -DCMAKE_SYSROOT=$_sysroot
+        -Wno-dev"
+
+    _wasi_make="$make_cmd -C $_libc CC=clang AR=llvm-ar NM=llvm-nm TARGET_TRIPLE=$_target"
+
+    # are we seriously depending on bash for an array of fucking headers
+    # this is the only thing here that wants bash, so just fix it
+    bsed '1s/bash/sh/
+        s|^PARENT_DIR=.*|PARENT_DIR=${0%/*}/..|
+        s|^MUSL_OMIT_HEADERS=()|omit() { for _h; do $RM -f "$SYSROOT_INC/$_h"; done; }|
+        s|MUSL_OMIT_HEADERS+=(|omit |
+        s|")$|"|
+        s|"${MUSL_OMIT_HEADERS\[@\]}"||' "$_libc/scripts/install-include-headers.sh"
+
+    # the builtins want libcs headers and libc wants the builtins
+    $_wasi_make "build/$_target/copy-include-headers.stamp"
+
+    cmake -S compiler-rt/lib/builtins -B build-rt $_wasm \
+        -DCOMPILER_RT_BAREMETAL_BUILD=ON \
+        -DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \
+        -DCOMPILER_RT_HAS_FPIC_FLAG=OFF \
+        -DCOMPILER_RT_OS_DIR=wasi
+    cmake --build build-rt --parallel "$BPM_JOBS"
+
+    _builtins=$(find "$_top/build-rt" -name 'libclang_rt.builtins*.a')
+    [ -f "$_builtins" ] || die "wasi-sysroot: no builtins library was built"
+
+    # without BUILTINS_LIB this tries to download one
+    $_wasi_make $make_jobs BUILTINS_LIB="$_builtins"
+
+    cmake -S runtimes -B build-cxx $_wasm \
+        -DCMAKE_INSTALL_PREFIX=/usr/share/wasi-sysroot \
+        -DCMAKE_CXX_FLAGS=-fno-exceptions \
+        -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" \
+        -DLLVM_DEFAULT_TARGET_TRIPLE=$_target \
+        -DLLVM_INCLUDE_TESTS=OFF \
+        -DUNIX=ON \
+        -DCXX_SUPPORTS_CXX11=ON \
+        -DLIBCXX_ABI_VERSION=2 \
+        -DLIBCXX_CXX_ABI=libcxxabi \
+        -DLIBCXX_HAS_MUSL_LIBC=ON \
+        -DLIBCXX_ENABLE_SHARED=OFF \
+        -DLIBCXX_ENABLE_EXCEPTIONS=OFF \
+        -DLIBCXX_ENABLE_FILESYSTEM=OFF \
+        -DLIBCXX_ENABLE_THREADS=OFF \
+        -DLIBCXX_ENABLE_EXPERIMENTAL_LIBRARY=OFF \
+        -DLIBCXX_INCLUDE_BENCHMARKS=OFF \
+        -DLIBCXX_INCLUDE_TESTS=OFF \
+        -DLIBCXXABI_ENABLE_SHARED=OFF \
+        -DLIBCXXABI_ENABLE_EXCEPTIONS=OFF \
+        -DLIBCXXABI_ENABLE_PIC=OFF \
+        -DLIBCXXABI_ENABLE_THREADS=OFF \
+        -DLIBCXXABI_INCLUDE_TESTS=OFF \
+        -DLIBCXXABI_SILENT_TERMINATE=ON \
+        -DLIBCXXABI_USE_LLVM_UNWINDER=OFF \
+        -DLIBCXX_INSTALL_LIBRARY_DIR=lib/$_target \
+        -DLIBCXXABI_INSTALL_LIBRARY_DIR=lib/$_target \
+        -DLIBCXX_INSTALL_INCLUDE_DIR=include/$_target/c++/v1 \
+        -DLIBCXX_INSTALL_INCLUDE_TARGET_DIR=include/$_target/c++/v1 \
+        -DLIBCXXABI_INSTALL_INCLUDE_DIR=include/$_target/c++/v1
+    cmake --build build-cxx --parallel "$BPM_JOBS"
+}
+
+do_install() {
+    bcopy "$_sysroot/include" "$_sysroot/lib" /usr/share/wasi-sysroot
+    cmake --install build-cxx
+
+    for _d in include lib; do
+        bln $_target "/usr/share/wasi-sysroot/$_d/wasm32-wasip1"
+    done
+
+    # clang only looks for libc++ in include/<target>/c++ if include/c++ exists too
+    bln $_target/c++ /usr/share/wasi-sysroot/include/c++
+
+    # where clang looks depends on which name it was given
+    _rt=/usr/lib/clang/${version%%.*}/lib
+    binstall "$_builtins" 0644 "$_rt/wasi" libclang_rt.builtins-wasm32.a
+    bln libclang_rt.builtins-wasm32.a "$_rt/wasi/libclang_rt.builtins.a"
+    for _d in wasip1 wasm32-unknown-wasi wasm32-unknown-wasip1; do
+        bln wasi "$_rt/$_d"
+    done
+
+    # clang defaults to libgcc for every target and there isnt a libgcc for wasm,
+    # clang reads <target>.cfg from adjacent to itself so this only changes it for wasm
+    echo "-rtlib=compiler-rt" > wasi.cfg
+    for _d in wasi wasip1; do
+        binstall wasi.cfg 0644 /usr/bin "wasm32-unknown-$_d.cfg"
+    done
+
+    blicense LICENSE.TXT
+    blicense "$_libc/LICENSE" LICENSE.wasi-libc
+}

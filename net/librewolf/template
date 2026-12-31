@@ -1,0 +1,232 @@
+# this package was ported from alpines community/firefox + community/librewolf
+# and openbsds www/librewolf, had those references not existed id have not bothered
+#
+# the librewolf source already has its patches obviously, this is what openbsd uses
+# alpine uses a firefox tarball and patches it themselves for whatever reason
+pkg_name=librewolf
+version=162.0.1
+revision=1
+build_style=custom
+short_desc="Firefox fork focused on privacy, security and freedom"
+home_page="https://librewolf.net"
+license="MPL-2.0 AND GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only"
+# librewolfs release number, the -1 in 162.0.1-1
+_lwrel=1
+dist_files="https://librewolf.dev/api/packages/librewolf/generic/librewolf-source/${version}-${_lwrel}/librewolf-${version}-${_lwrel}.source.tar.gz"
+checksum="1e7db88ce4290e334d1d90860b9b2907e9ced3aaf76e8f2788338a9f60ea1957"
+wrk_src="librewolf-${version}-${_lwrel}"
+
+# theres no x11 or pulseaudio options because libpulse and most of the libX* garbage isnt
+# packaged, ideally shouldn't be needed anyway
+#
+# sound goes through alsa, pipewire has a plugin for this so should be chill
+#
+# ffmpeg: h264, aac, and all of the patented shit
+# vaapi: hardware video decoding, requires ffmpeg
+# notify: desktop notifs via libnotify
+# pipewire: screensharing and cameras via webrtc (you should probably turn webrtc off)
+# wasm: runs some of the libraries (graphite, hunspell, ogg, expat, woff2) in a
+#       wasm sandbox, this requires llvm be built with the webassembly use flag
+# lto: thin lto, arbitrarily faster, makes the build take longer and require more ram
+# nls: every language instead of only en-US
+use_flags="alsa ffmpeg vaapi notify pipewire wasm landlock -lto -nls"
+
+depends="aom at-spi2-core cairo dav1d dbus fontconfig freetype gdk-pixbuf glib gtk3
+ hicolor-icon-theme icu libdrm libevent libffi libjpeg-turbo libvpx libwebp
+ libxkbcommon mesa nspr nss pango pciutils pixman wayland zlib
+ $(use_if alsa alsa-lib)
+ $(use_if ffmpeg ffmpeg)
+ $(use_if notify libnotify)
+ $(use_if pipewire pipewire)
+ $(use_if vaapi libva)"
+
+# nodejs is only a build time dep, no need to install that slop on your system
+make_depends="aom at-spi2-core cairo cbindgen clang dav1d dbus fontconfig freetype
+ gdk-pixbuf glib gtar gtk3 icu libdrm libevent libffi libjpeg-turbo libvpx libwebp
+ libxkbcommon linux-headers lld llvm mesa nasm nodejs nspr nss pango pixman pkgconf
+ python rust wayland zlib
+ $(use_if alsa alsa-lib)
+ $(use_if pipewire pipewire)
+ $(use_if wasm wasi-sysroot)"
+use_depends="gtk3:wayland
+ $(use_if wasm llvm:webassembly)
+ $(use_if vaapi "$(use_if ffmpeg ffmpeg:vaapi)")"
+
+do_configure() {
+    # only -O is passed to --enable-optimize because that also gets passed to the wasm
+    # compiler which doesnt know what the rest of that shit is
+    _opt=-O2 _cflags= _cxxflags=
+    for _f in $CFLAGS; do
+        case $_f in
+            -O*) _opt=$_f ;;
+            *) _cflags="$_cflags $_f" ;;
+        esac
+    done
+    for _f in $CXXFLAGS; do
+        case $_f in
+            -O*) ;;
+            *) _cxxflags="$_cxxflags $_f" ;;
+        esac
+    done
+
+    # the build sets its own rustflags and breaks with some of the basix defaults
+    # so just keep the cpu
+    _rustflags=
+    for _f in ${RUSTFLAGS:-}; do
+        case $_f in
+            target-cpu=*) _rustflags="-C$_f" ;;
+        esac
+    done
+
+    export CC=clang CXX=clang++ AR=llvm-ar NM=llvm-nm RANLIB=llvm-ranlib
+    export CFLAGS="$_cflags" CXXFLAGS="$_cxxflags"
+    export LDFLAGS="$LDFLAGS -Wl,-rpath,/usr/lib/librewolf"
+    unset RUSTFLAGS MAKEFLAGS
+
+    export MOZCONFIG="$PWD/mozconfig"
+    export MOZBUILD_STATE_PATH="$build_dir/.mozbuild"
+    export CARGO_HOME="$build_dir/.cargo"
+    export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none
+    export MOZ_NOSPAM=1 SHELL=/bin/sh
+    mkdir -p "$MOZBUILD_STATE_PATH" "$CARGO_HOME"
+
+    # linking opens more files than the usual limit of 1024
+    ulimit -n 4096 2>/dev/null || :
+    
+    _triple=$(gcc -dumpmachine)
+
+    # --with-system-png isnt enabled because our libpng doesnt have the apng patch rn
+    # no jemalloc because it doesnt work with musl, alpine bundles scudo but
+    # i sincerely think that's pointless
+    cat > mozconfig <<EOF
+export MOZILLA_OFFICIAL=1
+export MOZ_APP_REMOTINGNAME=librewolf
+export MOZ_REQUIRE_SIGNING=
+export MOZ_TELEMETRY_REPORTING=
+mk_add_options MOZ_OBJDIR=$PWD/obj
+mk_add_options MOZ_PARALLEL_BUILD=$BPM_JOBS
+mk_add_options MOZ_CRASHREPORTER=0
+mk_add_options MOZ_DATA_REPORTING=0
+mk_add_options MOZ_SERVICES_HEALTHREPORT=0
+mk_add_options MOZ_TELEMETRY_REPORTING=0
+
+ac_add_options --enable-project=browser
+ac_add_options --prefix=/usr
+ac_add_options --host=$_triple
+ac_add_options --target=$_triple
+
+ac_add_options --with-app-name=librewolf
+ac_add_options --with-branding=browser/branding/librewolf
+ac_add_options --with-distribution-id=org.basixlinux
+ac_add_options --with-l10n-base=$PWD/lw/l10n
+ac_add_options --with-unsigned-addon-scopes=app,system
+ac_add_options --allow-addon-sideload
+ac_add_options --enable-update-channel=release
+
+ac_add_options --enable-release
+ac_add_options --enable-optimize="$_opt"
+ac_add_options --enable-linker=lld
+ac_add_options --enable-hardening
+ac_add_options --enable-stl-hardening
+ac_add_options --enable-sandbox
+ac_add_options --enable-forkserver
+ac_add_options --enable-proxy-bypass-protection
+ac_add_options --enable-packed-relative-relocs
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland-only
+ac_add_options --enable-dbus
+ac_add_options --enable-audio-backends=alsa
+ac_add_options --with-libclang-path=/usr/lib
+
+ac_add_options --disable-bootstrap
+ac_add_options --disable-cargo-incremental
+ac_add_options --disable-crashreporter
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-install-strip
+ac_add_options --disable-jemalloc
+ac_add_options --disable-strip
+ac_add_options --disable-tests
+ac_add_options --disable-updater
+
+ac_add_options --with-system-av1
+ac_add_options --with-system-ffi
+ac_add_options --with-system-gbm
+ac_add_options --with-system-icu
+ac_add_options --with-system-jpeg
+ac_add_options --with-system-libdrm
+ac_add_options --with-system-libevent
+ac_add_options --with-system-libvpx
+ac_add_options --with-system-nspr
+ac_add_options --with-system-nss
+ac_add_options --with-system-pixman
+ac_add_options --with-system-webp
+ac_add_options --with-system-zlib
+EOF
+
+    if ! use alsa; then
+        bsed '/--enable-audio-backends/d' mozconfig
+        echo "ac_add_options --disable-audio-backends" >> mozconfig
+    fi
+
+    if use pipewire; then
+        echo "ac_add_options --with-system-pipewire" >> mozconfig
+    fi
+
+    if use wasm; then
+        echo "ac_add_options --with-wasi-sysroot=/usr/share/wasi-sysroot" >> mozconfig
+    else
+        echo "ac_add_options --without-wasm-sandboxed-libraries" >> mozconfig
+    fi
+
+    if use lto; then
+        echo "ac_add_options --enable-lto=cross,thin" >> mozconfig
+    fi
+
+    if [ -n "$_rustflags" ]; then
+        echo "export RUSTFLAGS=\"$_rustflags\"" >> mozconfig
+    fi
+
+    ./mach configure
+}
+
+do_build() {
+    ./mach build
+}
+
+do_install() {
+    _lib=/usr/lib/librewolf
+
+    # "mach install" would ignore other languages
+    if use nls; then
+        ./mach package-multi-locale --locales $(cat browser/locales/shipped-locales)
+    else
+        ./mach package
+    fi
+    bcopy obj/dist/librewolf /usr/lib
+
+    # same thing twice, just keep the one the landlock policy is for
+    brm "$_lib/librewolf"
+    bbin "$FILESDIR/librewolf"
+
+    # librewolf defaults
+    if [ ! -f "$DESTDIR$_lib/librewolf.cfg" ]; then
+        binstall lw/librewolf.cfg 0644 "$_lib"
+        binstall lw/policies.json 0644 "$_lib/distribution"
+        binstall "$FILESDIR/local-settings.js" 0644 "$_lib/defaults/pref"
+    fi
+
+    _brand=browser/branding/librewolf
+    for _s in 16 22 24 32 48 64 128 256; do
+        if [ -f "$_brand/default$_s.png" ]; then
+            binstall "$_brand/default$_s.png" 0644 \
+                "/usr/share/icons/hicolor/${_s}x$_s/apps" librewolf.png
+        fi
+    done
+    binstall "$FILESDIR/librewolf.desktop" 0644 /usr/share/applications
+
+    if use landlock; then
+        binstall "$FILESDIR/landlock.d/librewolf-bin" 0644 /etc/landlock.d
+    fi
+
+    blicense LICENSE
+}

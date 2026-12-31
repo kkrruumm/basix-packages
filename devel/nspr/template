@@ -1,0 +1,39 @@
+pkg_name=nspr
+version=4.41
+revision=1
+build_style=gnu-configure
+short_desc="Netscape Portable Runtime"
+home_page="https://firefox-source-docs.mozilla.org/nspr"
+license="MPL-2.0"
+dist_files="https://ftp.mozilla.org/pub/nspr/releases/v${version}/src/nspr-${version}.tar.gz"
+checksum="9bedf7149c12bb768f140fa6391da9ff9097020dfb308f0464e44274465918ef"
+wrk_src="nspr-$version/nspr"
+make_depends="linux-headers"
+
+configure_args="
+    --includedir=/usr/include/nspr
+    --enable-64bit
+    --enable-ipv6
+    --enable-optimize
+    --disable-debug
+    --disable-debug-symbols"
+
+pre_configure() {
+    # pr/include/md/_linux.h determines what the libc can do by looking for __GLIBC__
+    # so this fucks musl otherwise
+    #
+    # alpine uses _PR_HAVE_OFF64_T here and patches the stat64 out, off_t is always 64 bit
+    # with musl so _PR_HAVE_LARGE_OFF_T is the same without patching
+    CFLAGS="$CFLAGS -D_PR_POLL_AVAILABLE -D_PR_HAVE_LARGE_OFF_T -D_PR_INET6
+        -D_PR_HAVE_INET_NTOP -D_PR_HAVE_GETHOSTBYNAME2 -D_PR_HAVE_GETADDRINFO
+        -D_PR_INET6_PROBE"
+    CFLAGS=$(echo $CFLAGS)
+    export CFLAGS
+}
+
+post_install() {
+    rm -f "$DESTDIR"/usr/lib/*.a
+    brm /usr/bin/compile-et.pl /usr/bin/prerr.properties /usr/share/aclocal \
+        /usr/include/nspr/md
+    blicense LICENSE
+}

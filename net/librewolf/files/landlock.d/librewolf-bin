@@ -1,0 +1,60 @@
+# librewolf
+# this is for the browser binary itself, /usr/bin/librewolf is a script that'll make
+# directories prior to first run because it cant make them by itself
+#
+# this goes on top of the browsers existing sandbox, programs it starts inherits this so
+# add whatever they need as well
+rw ~/.librewolf
+rw ~/.config/librewolf
+rw ~/.cache/librewolf
+
+# the only allowed location for downloads, uploads need to be here too
+rw ~/Downloads
+argv ro
+
+# don't make this ro, content processes write to /proc/self/uid_map to get to their
+# user namespace and crash if they cant do that
+rw /proc
+
+# certificates, dns, fonts, and alsa config
+ro /etc
+ro ~/.fonts
+ro ~/.config/fontconfig
+ro ~/.local/share/fonts
+rw ~/.cache/fontconfig
+ro /var/cache/fontconfig
+
+# gtk and what opens which file
+ro ~/.config/gtk-3.0
+ro ~/.config/mimeapps.list
+ro ~/.config/user-dirs.dirs
+ro ~/.icons
+ro ~/.themes
+ro ~/.local/share/applications
+ro ~/.local/share/icons
+ro ~/.local/share/mime
+ro ~/.local/share/themes
+
+# wayland, pipewire, the session bus which is in /tmp with dbus-run-session
+rw /run/user
+unix /run/user
+unix /tmp
+
+# gpu and sound
+rw /dev/dri
+rw /dev/snd
+rw /dev/udmabuf
+ro /sys
+rw ~/.cache/mesa_shader_cache
+rw ~/.cache/mesa_shader_cache_db
+
+# webcam and security keys which also need hidraw1 and whatnot
+#rw /dev/video0
+#rw /dev/hidraw0
+
+ro /dev/random
+ro /dev/urandom
+rw /dev/shm
+rw /tmp
+rw /dev/null
+scoped

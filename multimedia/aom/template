@@ -1,0 +1,30 @@
+pkg_name=aom
+version=3.15.3
+revision=1
+build_style=cmake
+short_desc="AV1 codec library from the Alliance for Open Media"
+home_page="https://aomedia.googlesource.com/aom"
+license="BSD-2-Clause"
+dist_files="https://storage.googleapis.com/aom-releases/libaom-${version}.tar.gz"
+checksum="e1fbdad5f06b289cc809e5e14c47b97302bd09131a740a78e87d5e4840618e10"
+wrk_src="libaom-$version"
+
+# tools: aomenc and aomdec
+use_flags="-tools"
+
+make_depends="cmake nasm perl pkgconf"
+
+configure_args="
+    -DBUILD_SHARED_LIBS=ON
+    -DENABLE_DOCS=OFF
+    -DENABLE_EXAMPLES=OFF
+    -DENABLE_TESTS=OFF
+    -DENABLE_TESTDATA=OFF
+    -DENABLE_NASM=ON
+    $(use_cmake tools ENABLE_TOOLS)
+    $(use_cmake tools ENABLE_APPS)"
+
+post_install() {
+    blicense LICENSE
+    blicense PATENTS
+}

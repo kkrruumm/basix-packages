@@ -1,0 +1,14 @@
+--- a/python/mach/mach/logging.py
++++ b/python/mach/mach/logging.py
+@@ -12,7 +12,10 @@
+ import sys
+ import time
+ 
+-import blessed
++try:
++    import blessed
++except ImportError:
++    blessed = None
+ from mozbuild.buildversion import mozilla_build_version
+ from mozfile import json
+ from packaging.version import Version

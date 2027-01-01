@@ -1,15 +1,20 @@
 pkg_name=xmlto
 version=0.0.29
-revision=1
+revision=2
 build_style=gnu-configure
 short_desc="Tool to transform XML documents into other formats"
-home_page="https://pagure.io/xmlto"
+home_page="https://codeberg.org/xmlto/xmlto/"
 license="GPL-2.0-or-later"
-dist_files="https://pagure.io/xmlto/archive/${version}/xmlto-${version}.tar.gz"
-checksum="4513d55e6186ed2ce654de673816769ffd422dabe43115c3bb053b6e6baf4cab"
-wrk_src="xmlto-$version"
-depends="docbook-xsl libxslt bash"
-make_depends="libxslt"
+dist_files="https://codeberg.org/xmlto/xmlto/archive/${version}.tar.gz>xmlto-${version}.tar.gz"
+checksum="299dea303ef26c9995e1803e6eda7615aac5dd942727a7b47698b3bb1f5ea47c"
+wrk_src="xmlto"
 
-# wants actual bash for whatever reason
-configure_args="ac_cv_path_BASH=/bin/bash"
+depends="docbook-xsl libxslt"
+make_depends="autoconf automake libxslt docbook-xsl docbook-xml"
+
+configure_args="XMLTO_BASH_PATH=/bin/sh"
+
+pre_configure() {
+    export XML_CATALOG_FILES=/usr/share/xsl/docbook/catalog.xml
+    autoreconf -fi
+}

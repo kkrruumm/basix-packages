@@ -1,0 +1,12 @@
+--- a/xmlto.in
++++ b/xmlto.in
+@@ -86,3 +86,3 @@
+   then
+-    CLEANFILES="$CLEANFILES ${!2}"
++    eval "CLEANFILES=\"\$CLEANFILES \$$2\""
+     return 0
+@@ -317,3 +317,3 @@
+ 	OUTPUT_DIR="$2"
+-	if type -p cygpath >/dev/null; then
++	if command -v cygpath >/dev/null 2>&1; then
+ 		OUTPUT_DIR=$(cygpath "$OUTPUT_DIR")

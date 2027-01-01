@@ -1,0 +1,41 @@
+# lynx
+# keep in mind starting this from ~ means it can read and write to all of ~
+# the editor, mailcap viewers, ! shell escapes, etc all get this policy
+# alongside their own so they're stuck with allows here too
+
+# saving to disk puts files here unless you give it a full path
+rw .
+
+# files and stuff to open via like "lynx page.html"
+argv ro
+
+# this is read but saving options from inside lynx wont work, it deletes and recreates
+# the file which would need all of ~ so just edit this by hand
+ro ~/.lynxrc
+
+ro ~/.mailcap
+ro ~/.mime.types
+ro ~/.terminfo
+
+# bookmarks and cookies, mkdir -p ~/.local/share/lynx as it cant create this itself
+# and then point lynx at it in ~/.lynxrc
+#    bookmark_file=.local/share/lynx/bookmarks.html
+#    cookie_file=~/.local/share/lynx/cookies
+# cookies are only saved if you enable PERSISTENT_COOKIES
+rw ~/.local/share/lynx
+
+# certificates, dns, mailcap and mime.types
+# lynx.cfg and lynx.lss are in /usr/etc
+ro /etc/ssl
+ro /etc/resolv.conf
+ro /etc/hosts
+ro /etc/services
+ro /etc/localtime
+ro /etc/mailcap
+ro /etc/mime.types
+
+ro /dev/urandom
+rw /tmp
+rw /dev/null
+rw /dev/tty
+scoped

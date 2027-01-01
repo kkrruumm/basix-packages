@@ -1,0 +1,36 @@
+pkg_name=lynx
+version=2.9.3
+revision=1
+_relver=${version/_p/rel.}
+build_style=configure
+short_desc="Cross-platform text-based browser"
+home_page="https://lynx.invisible-island.net/"
+license="GPL-2.0-only"
+dist_files="https://invisible-mirror.net/archives/lynx/tarballs/lynx$_relver.tar.bz2"
+checksum="1d5efe3c48276ba3160d0d942eb8d76980f6d0127c469fc49629d5461d42c02b"
+
+# cfg2html: odd feature, creates an html version of lynx.cfg
+#  and requires perl, i'd leave this off unless you for sure want it
+use_flags="man ssl ipv6 -nls -cfg2html"
+
+make_depends="zlib ncurses
+ $(use_if ssl libressl)
+ $(use_if nls gettext-tiny)
+ $(use_if cfg2html perl)"
+
+configure_args="
+   --enable-default-colors
+   --with-screen=ncursesw
+   --with-zlib
+   --disable-full-paths
+   --enable-externs
+   $(use_if cfg2html --enable-htmlized-cfg --disable-htmlized-cfg)
+   $(use_if ssl --with-ssl --without-ssl)
+   $(use_if nls --enable-nls --disable-nls)
+   $(use_if ipv6 --enable-ipv6 --disable-ipv6)"
+
+post_install() {
+    use man || brm /usr/share/man
+
+    blicense COPYING
+}

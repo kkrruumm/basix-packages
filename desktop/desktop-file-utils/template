@@ -1,0 +1,25 @@
+pkg_name=desktop-file-utils
+version=0.29
+revision=1
+build_style=meson
+short_desc="Utilities to manage desktop entries"
+home_page="https://www.freedesktop.org/wiki/Software/desktop-file-utils"
+license="GPL-2.0-or-later"
+dist_files="https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-file-utils-${version}.tar.xz"
+checksum="517f8b9a3ffb501687c038cb5b6412a9cef5e85aee319bc93c889f17b0d427c4"
+
+use_flags="man -emacs"
+
+depends="glib"
+make_depends="glib meson pkgconf"
+
+post_install() {
+    use man || brm /usr/share/man
+    use emacs || brm /usr/share/emacs
+
+    # mimeinfo.cache lists every installed desktop file so no package can own it
+    binstall "$FILESDIR/hooks/update-desktop-database" 0755 /etc/bpm/hooks/post-install 10-desktop-file-utils
+    binstall "$FILESDIR/hooks/update-desktop-database" 0755 /etc/bpm/hooks/post-remove 10-desktop-file-utils
+
+    blicense COPYING
+}

@@ -1,0 +1,15 @@
+#!/bin/sh
+# args: <pkg_name> <root>
+# mimeinfo.cache is built from the MimeType= listings of every desktop file
+# on the system so packages cant ship it without collisions, just rebuild it
+#
+# glib falls back to it to find something for a file or like a link type
+# when mimeapps.list doesnt specify anything
+_r=${2%/}
+_apps=$_r/usr/share/applications
+
+[ -d "$_apps" ] && [ -x /usr/bin/update-desktop-database ] || exit 0
+
+/usr/bin/update-desktop-database -q "$_apps" 2>/dev/null || :
+
+exit 0

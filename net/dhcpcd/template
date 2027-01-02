@@ -1,6 +1,6 @@
 pkg_name=dhcpcd
 version=10.5.3
-revision=2
+revision=3
 build_style=configure
 short_desc="DHCP and IPv6 router advertisement client"
 home_page="https://github.com/NetworkConfiguration/dhcpcd"
@@ -15,7 +15,7 @@ use_flags="landlock -udev services"
 configure_args="
     --sbindir=/usr/bin
     --sysconfdir=/etc
-    --rundir=/run
+    --rundir=/run/dhcpcd
     --libexecdir=/usr/lib/dhcpcd
     $(use_if udev --with-udev --without-udev)"
 
